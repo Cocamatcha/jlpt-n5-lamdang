@@ -11557,34 +11557,28 @@
       const text = String(rawText ?? '');
       if (!text || !/[\u4e00-\u9faf]/.test(text)) return escapeHtml(text);
       const { map, lens } = getFuriganaLookupData();
+      const isKanji = (c) => !!c && /[\u4e00-\u9faf]/.test(c);
       let out = '';
       let i = 0;
       while (i < text.length) {
         const ch = text[i];
-        if (!/[\u4e00-\u9faf]/.test(ch)) {
-          out += escapeHtml(ch);
-          i += 1;
-          continue;
-        }
-        let matchedWord = null;
-        let matchedRead = null;
+        if (!isKanji(ch)) { out += escapeHtml(ch); i += 1; continue; }
+        let kanjiRunEnd = i;
+        while (kanjiRunEnd < text.length && isKanji(text[kanjiRunEnd])) kanjiRunEnd += 1;
+        const runLen = kanjiRunEnd - i;
+        const inCompound = runLen >= 2 || isKanji(text[i - 1]);
+        let matchedWord = null, matchedRead = null;
         for (let li = 0; li < lens.length; li++) {
           const L = lens[li];
           if (i + L > text.length) continue;
+          if (L === 1 && inCompound) continue;
+          if (L < runLen && isKanji(text[i + L - 1]) && isKanji(text[i + L])) continue;
           const sub = text.slice(i, i + L);
-          if (map.has(sub)) {
-            matchedWord = sub;
-            matchedRead = map.get(sub);
-            break;
-          }
+          if (map.has(sub)) { matchedWord = sub; matchedRead = map.get(sub); break; }
         }
-        if (matchedWord && matchedRead) {
-          out += `<ruby>${escapeHtml(matchedWord)}<rt>${escapeHtml(matchedRead)}</rt></ruby>`;
-          i += matchedWord.length;
-        } else {
-          out += escapeHtml(ch);
-          i += 1;
-        }
+        if (matchedWord && matchedRead) { out += `<ruby>${escapeHtml(matchedWord)}<rt>${escapeHtml(matchedRead)}</rt></ruby>`; i += matchedWord.length; }
+        else if (runLen >= 2) { out += escapeHtml(text.slice(i, kanjiRunEnd)); i = kanjiRunEnd; }
+        else { out += escapeHtml(ch); i += 1; }
       }
       return out;
     }
@@ -19101,7 +19095,7 @@
         store.skillStats = { ...store.skillStats, ...profile.skillStats };
       }
       if (profile.settings && typeof profile.settings === 'object') {
-        store.settings = { ...store.settings, ...profile.settings };
+        const localTheme = store.settings?.theme; store.settings = { ...store.settings, ...profile.settings }; if (localTheme === 'light' || localTheme === 'dark') store.settings.theme = localTheme;
       }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
