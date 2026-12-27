@@ -12,8 +12,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="JLPT N5 • Lâm Đặng — Hệ thống Tự học & Luyện thi Toàn diện" />
   <meta property="og:description" content="Ôn thi JLPT N5 mỗi ngày cùng nhóm lớp: 31 bài nền tảng, 420 câu bẫy, 220 Kanji N3, Drill & Drill + Gokaku Dekiru (717 câu), SRS SM-2 & đồng bộ tiến độ." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%232F4F24'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='54' fill='%23F9FAF2'%3EN5%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232F4F24'/%3E%3Ctext x='90' y='110' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='76' fill='%23F9FAF2'%3EN5%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image" content="./data/brand/app-icon-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./data/brand/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./data/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./data/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
   <title>JLPT N5 • Lâm Đặng — Hệ thống Tự học & Luyện thi Sơ cấp</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -2257,6 +2260,64 @@
       color: #EEF2E4 !important;
       border-color: rgba(165, 209, 117, 0.28) !important;
     }
+  
+    /* ==================== BRAND LOGO SPIN & LIGHT-MODE WATERMARK ==================== */
+    @keyframes brandLogoPeriodicSpin {
+      0%, 78% { transform: rotate(0deg); }
+      96%, 100% { transform: rotate(360deg); }
+    }
+    .brand-logo-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .brand-logo-orb {
+      animation: brandLogoPeriodicSpin 7.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform;
+      display: block;
+    }
+    .brand-logo-btn:hover .brand-logo-wrap {
+      transform: scale(1.08);
+      box-shadow: 0 0 14px rgba(190, 227, 138, 0.55);
+    }
+    .brand-logo-btn:hover .brand-logo-orb {
+      animation: none;
+      transform: rotate(360deg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-logo-orb { animation: none !important; }
+    }
+    .brand-bg-watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.35s ease;
+    }
+    .brand-bg-watermark img {
+      width: min(56vw, 430px);
+      height: auto;
+      opacity: 0.055;
+      mix-blend-mode: multiply;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    @media (min-width: 1024px) {
+      .brand-bg-watermark { padding-left: 80px; }
+    }
+    body.dark-mode .brand-bg-watermark {
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
@@ -2290,6 +2351,11 @@
     <button type="button" onclick="toggleUserHighlighterMode(false)" class="px-2 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold transition" title="Tắt bút Highlight">✕</button>
   </div>
 
+    <!-- Fixed Light-Mode Brand Watermark -->
+  <div class="brand-bg-watermark" aria-hidden="true">
+    <img src="./data/brand/bg-watermark.png" alt="" decoding="async" />
+  </div>
+
   <!-- Mobile Drawer Backdrop -->
   <div id="mobile-drawer-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 modal-backdrop z-[64] hidden lg:hidden"></div>
 
@@ -2300,9 +2366,9 @@
       <div class="rail-scroll-area px-3.5 py-4 flex flex-col gap-3 flex-1 overflow-y-auto lg:overflow-visible">
         <!-- Brand Logo + Mobile Close -->
         <div class="rail-brand-row flex items-center justify-between gap-2 px-1">
-          <button onclick="navigateTo('home')" data-tip="JLPT N5 • Lâm Đặng" class="flex items-center gap-2.5 text-left min-w-0 rounded-full">
-            <span class="w-10 h-10 rounded-full bg-white/15 border border-white/20 flex items-center justify-center text-[#CBE3AE] shrink-0 shadow-xs" aria-hidden="true">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <button onclick="navigateTo('home')" data-tip="JLPT N5 • Lâm Đặng" class="brand-logo-btn flex items-center gap-2.5 text-left min-w-0 rounded-full">
+            <span class="brand-logo-wrap w-10 h-10 shrink-0 shadow-xs" aria-hidden="true">
+              <img src="./data/brand/brand-logo-circle.png" alt="Lâm Đặng" class="brand-logo-orb w-10 h-10 rounded-full object-cover" />
             </span>
             <div class="rail-label min-w-0">
               <div class="font-extrabold text-sm tracking-tight text-[#F9FAF2] leading-tight truncate">JLPT N5 • Lâm Đặng</div>
@@ -7562,7 +7628,7 @@
         "Bài 2\t13\t範\tPHẠM\tphạm vi\tはん\t—\t範囲 はんい (Phạm vi) | 模範的 もはんてき (Gương mẫu) | 模範 もはん (Kiểu mẫu)",
         "Bài 2\t14\t警\tCẢNH\tcảnh sát\tけい\tいまし.める\t警察 けいさつ (Cảnh sát) | 警告 けいこく (Cảnh cáo) | 警備 けいび (Bảo vệ/Cảnh bị) | 警官 けいかん (Cảnh sát)",
         "Bài 2\t15\t備\tBỊ\tchuẩn bị\tび\tそな.える、そな.わる\t準備 じゅんび (Chuẩn bị) | 備える そなえる (Chuẩn bị/Lắp đặt) | 設備 せつび (Thiết bị)",
-        "Bài 2\t16\t激\tKHÍCH / KÍCH\tcảm kích\tげき\tはげ.しい\t激しい はげしい (Mãnh liệt/Dữ dội) | 刺激 しげき (Kích thích) | 感激 かんげき (Cảm kích) | 急激 きゅうげき (Đột ngột)",
+        "Bài 2\t16\t激\tKHÍCH / KÍCH\tmãnh liệt, dữ dội\tげき\tはげ.しい\t激しい はげしい (Mãnh liệt/Dữ dội) | 刺激 しげき (Kích thích) | 感激 かんげき (Cảm kích) | 急激 きゅうげき (Đột ngột)",
         "Bài 2\t17\t刺\tTHÍCH\tđâm thủng\tし\tさ.す、さ.さる、とげ\t刺す さす (Đâm/Châm/Chích) | 刺激 しげき (Kích thích) | 名刺 めいし (Danh thiếp) | 刺身 さしみ (Món Sashimi)",
         "Bài 3\t1\t素\tTỐ\tyếu tố, nguyên tố\tそ、す\tもと\t素敵 すてき (Tuyệt vời) | 素直 すなお (Ngoan ngoãn) | 要素 ようそ (Yếu tố) | 素晴らしい すばらしい (Tuyệt vời)",
         "Bài 3\t2\t質\tCHẤT\thỏi, chất vấn\tしつ、しち、ち\tたち、ただ.す、もと、わりふ\t質問 しつもん (Câu hỏi) | 品質 ひんしつ (Chất lượng) | 性質 せいしつ (Tính chất, bản chất) | 質問する しつもんする (Hỏi)",
@@ -8290,7 +8356,7 @@
         "Bài 2\t86\t急激\tCẤP KHÍCH/ KÍCH\tきゅうげき\tĐột ngột\t急 激\t2",
         "Bài 2\t87\t過激\tQUÁ KHÍCH/ KÍCH\tかげき\tQuá khích\t過 激\t2",
         "Bài 2\t88\t激しい\tKHÍCH/ KÍCH\tはげしい\tMãnh liệt\t激\t1",
-        "Bài 2\t89\t感激\tCẢM KHÍCH/ KÍCH\tかんげき\tCảm kích, cảm động\t感 激\t2",
+        "Bài 2\t89\t感激\tCẢM KÍCH\tかんげき\tCảm kích, xúc động mãnh liệt\t感 激\t2",
         "Bài 2\t90\t激励\tKHÍCH/ KÍCH LỆ\tげきれい\tKhuyến khích, động viên\t激 励\t2",
         "Bài 2\t91\t刺激\tTHÍCH KHÍCH/ KÍCH\tしげき\tKích thích\t刺 激\t2",
         "Bài 2\t92\t名刺\tDANH THÍCH\tめいし\tDanh thiếp\t名 刺\t2",
@@ -11266,6 +11332,10 @@
           <button type="button" onclick="${callbackName}('quiz')" class="pill-btn px-4 py-2 text-xs font-extrabold ${currentMode === 'quiz' ? 'active' : 'bg-white text-[#1F261A] border border-[#445E27]/20 hover:bg-[#EEF1DC]'}">
             🎯 ${qLabelMap[qType] || 'Trắc nghiệm nhớ nghĩa'}
           </button>
+          <button type="button" onclick="${callbackName}('typing')" class="pill-btn px-4 py-2 text-xs font-extrabold inline-flex items-center gap-1.5 ${currentMode === 'typing' ? 'active' : 'bg-white text-[#1F261A] border border-[#445E27]/20 hover:bg-[#EEF1DC]'}">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></svg>
+            <span>Luyện gõ (Excel)</span>
+          </button>
           ${contextKey ? `
             <button type="button" onclick="openStudyModeModal(${jsSingleQuote(contextKey)}, ${jsSingleQuote(titleLabel)}, ${count})" class="pill-btn px-3.5 py-2 text-xs font-extrabold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200">
               ✨ 4 Cách học
@@ -13155,6 +13225,8 @@
       let bodyHtml = '';
       if (viewMode === 'flashcard') {
         bodyHtml = renderUniversalFlashcardDeck(filtered, `sec1_${tab}_${lesson}`);
+      } else if (viewMode === 'typing') {
+        bodyHtml = renderUniversalTypingListDeck(filtered, `sec1_${tab}_${lesson}`, secMeta.subLabel);
       } else if (viewMode === 'quiz') {
         bodyHtml = renderUniversalInlineQuizDeck(filtered, secMeta.subLabel, 'refreshSec1Quiz', uiState.sec1QuizType || 'meaning', 'sec1');
       } else {
@@ -13371,6 +13443,8 @@
       let bodyHtml = '';
       if (viewMode === 'flashcard') {
         bodyHtml = renderUniversalFlashcardDeck(filtered, `sec2_${tab}_${uiState.sec2Group}`);
+      } else if (viewMode === 'typing') {
+        bodyHtml = renderUniversalTypingListDeck(filtered, `sec2_${tab}_${uiState.sec2Group}`, scopeLabel);
       } else if (viewMode === 'quiz') {
         bodyHtml = renderUniversalInlineQuizDeck(filtered, scopeLabel, 'refreshSec2Quiz', uiState.sec2QuizType || 'meaning', 'sec2');
       } else {
@@ -17344,6 +17418,8 @@
       let bodyHtml = '';
       if (viewMode === 'flashcard') {
         bodyHtml = renderUniversalFlashcardDeck(filtered, `tu_${uiState.sec4TuGroup}`);
+      } else if (viewMode === 'typing') {
+        bodyHtml = renderUniversalTypingListDeck(filtered, `tu_${uiState.sec4TuGroup}`, scopeLabel);
       } else if (viewMode === 'quiz') {
         bodyHtml = renderUniversalInlineQuizDeck(filtered, scopeLabel, 'refreshSec4TuQuiz', uiState.sec4TuQuizType || 'meaning', 'sec4tu');
       } else {
@@ -18944,6 +19020,7 @@
         customSec2: store.customSec2 || { skill: [], affix: [], keigo: [], conj: [] },
         dailyProgress: store.dailyProgress || { submitted: {}, answers: {} },
         practiceBooks: typeof loadPracticeBooksProgress === 'function' ? loadPracticeBooksProgress() : {},
+        n3ExProgress: typeof loadN3ExProgress === 'function' ? loadN3ExProgress() : {},
         settings: {
           dailyGoal: store.settings?.dailyGoal || 30,
           examDate: store.settings?.examDate || '2027-07-04',
@@ -18979,6 +19056,16 @@
       if (profile.practiceBooks && typeof profile.practiceBooks === 'object' && typeof loadPracticeBooksProgress === 'function' && typeof savePracticeBooksProgress === 'function') {
         const mergedPb = { ...loadPracticeBooksProgress(), ...profile.practiceBooks };
         savePracticeBooksProgress(mergedPb, true);
+      }
+      if (profile.n3ExProgress && typeof profile.n3ExProgress === 'object' && typeof loadN3ExProgress === 'function' && typeof saveN3ExProgress === 'function') {
+        const curN3 = loadN3ExProgress();
+        const mergedN3 = { ...curN3 };
+        Object.entries(profile.n3ExProgress).forEach(([k, v]) => {
+          if (!v) return;
+          const prev = mergedN3[k];
+          if (!prev || (Number(v.pct || 0) >= Number(prev.pct || 0))) mergedN3[k] = v;
+        });
+        saveN3ExProgress(mergedN3, true);
       }
       if (profile.dailyProgress && typeof profile.dailyProgress === 'object') {
         if (!store.dailyProgress) store.dailyProgress = { submitted: {}, answers: {} };
@@ -19031,18 +19118,84 @@
     }
 
     let cloudPushTimer = null;
+    let _cloudDirty = false;
+    let _isApplyingCloudProfile = false;
+    let _lastCloudPullAt = 0;
+    let _cloudPullInFlight = false;
+
+    function updateTopbarSyncIndicator(state, detail) {
+      const btn = document.getElementById('topbar-member-btn');
+      if (!btn) return;
+      let dot = document.getElementById('topbar-sync-dot');
+      if (!dot) {
+        dot = document.createElement('span');
+        dot.id = 'topbar-sync-dot';
+        dot.className = 'w-2 h-2 rounded-full shrink-0 transition-colors';
+        btn.appendChild(dot);
+      }
+      const hasCloud = !!(getMemberName() && getMemberPin() && SYNC_WEBHOOK_URL);
+      if (!hasCloud || state === 'local') {
+        dot.style.backgroundColor = '#94A3B8';
+        btn.title = 'Đang lưu trên máy • Nhập Tên + Mã PIN để tự đồng bộ nhiều thiết bị';
+      } else if (state === 'syncing') {
+        dot.style.backgroundColor = '#F59E0B';
+        btn.title = 'Đang tự động đồng bộ dữ liệu lên Cloud...';
+      } else if (state === 'offline') {
+        dot.style.backgroundColor = '#FB7185';
+        btn.title = 'Tạm mất mạng — sẽ tự động đồng bộ ngay khi có kết nối lại';
+      } else {
+        dot.style.backgroundColor = '#22C55E';
+        btn.title = detail ? `Đã tự động đồng bộ Cloud (${detail})` : 'Đã bật tự động đồng bộ Cloud 2 chiều';
+      }
+    }
+
     function scheduleCloudProfilePush() {
-      if (!SYNC_WEBHOOK_URL || !getMemberName() || !getMemberPin()) return;
+      if (_isApplyingCloudProfile) return;
+      if (!SYNC_WEBHOOK_URL || !getMemberName() || !getMemberPin()) {
+        updateTopbarSyncIndicator('local');
+        return;
+      }
+      _cloudDirty = true;
+      updateTopbarSyncIndicator('syncing');
       clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => {
         pushMemberCloudProfile(true);
-      }, 2500);
+      }, 1500);
+    }
+
+    function flushCloudProfileKeepalive() {
+      if (!_cloudDirty || _isApplyingCloudProfile) return;
+      const name = (getMemberName() || '').trim().replace(/\s+/g, ' ');
+      const pin = getMemberPin();
+      if (!name || !pin || !SYNC_WEBHOOK_URL || !/^https?:\/\//i.test(SYNC_WEBHOOK_URL.trim())) return;
+      clearTimeout(cloudPushTimer);
+      _cloudDirty = false;
+      try {
+        fetch(SYNC_WEBHOOK_URL.trim(), {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'save_profile',
+            memberName: name,
+            pin,
+            profileJson: JSON.stringify(buildCompactProfileSnapshot())
+          })
+        }).catch(() => { _cloudDirty = true; });
+      } catch (_) {
+        _cloudDirty = true;
+      }
     }
 
     async function pushMemberCloudProfile(silent = true) {
-      const name = getMemberName();
+      const name = (getMemberName() || '').trim().replace(/\s+/g, ' ');
       const pin = getMemberPin();
-      if (!name || !pin || !SYNC_WEBHOOK_URL || !/^https?:\/\//i.test(SYNC_WEBHOOK_URL.trim())) return false;
+      if (!name || !pin || !SYNC_WEBHOOK_URL || !/^https?:\/\//i.test(SYNC_WEBHOOK_URL.trim())) {
+        updateTopbarSyncIndicator('local');
+        return false;
+      }
+      clearTimeout(cloudPushTimer);
+      updateTopbarSyncIndicator('syncing');
       try {
         const res = await fetch(SYNC_WEBHOOK_URL.trim(), {
           method: 'POST',
@@ -19054,35 +19207,95 @@
             profileJson: JSON.stringify(buildCompactProfileSnapshot())
           })
         });
-        if (!silent && res.ok) showToast(`☁️ Đã lưu tiến độ của ${name} lên đám mây!`, 'success');
+        if (res.ok) {
+          _cloudDirty = false;
+          updateTopbarSyncIndicator('synced', new Date().toTimeString().slice(0, 5));
+          if (!silent) showToast(`☁️ Đã lưu tiến độ của ${name} lên đám mây!`, 'success');
+        } else {
+          updateTopbarSyncIndicator('offline');
+        }
         return res.ok;
       } catch (e) {
+        updateTopbarSyncIndicator('offline');
         if (!silent) showToast('Không kết nối được đám mây lúc này — dữ liệu vẫn an toàn trên máy.', 'info');
         return false;
       }
     }
 
     async function pullMemberCloudProfile(name, pin) {
-      if (!name || !pin || !SYNC_WEBHOOK_URL || !/^https?:\/\//i.test(SYNC_WEBHOOK_URL.trim())) {
+      const cleanName = String(name || '').trim().replace(/\s+/g, ' ');
+      const cleanPin = String(pin || '').trim();
+      if (!cleanName || !cleanPin || !SYNC_WEBHOOK_URL || !/^https?:\/\//i.test(SYNC_WEBHOOK_URL.trim())) {
+        updateTopbarSyncIndicator('local');
         return { ok: true, status: 'local_only' };
       }
+      if (_cloudPullInFlight) return { ok: true, status: 'busy' };
+      _cloudPullInFlight = true;
+      updateTopbarSyncIndicator('syncing');
       try {
         const sep = SYNC_WEBHOOK_URL.includes('?') ? '&' : '?';
-        const url = `${SYNC_WEBHOOK_URL.trim()}${sep}action=load_profile&name=${encodeURIComponent(name)}&pin=${encodeURIComponent(pin)}`;
+        const url = `${SYNC_WEBHOOK_URL.trim()}${sep}action=load_profile&name=${encodeURIComponent(cleanName)}&pin=${encodeURIComponent(cleanPin)}`;
         const res = await fetch(url);
-        if (!res.ok) return { ok: true, status: 'offline' };
+        if (!res.ok) {
+          updateTopbarSyncIndicator('offline');
+          return { ok: true, status: 'offline' };
+        }
         const data = await res.json();
-        if (data.error === 'WRONG_PIN') return { ok: false, status: 'wrong_pin' };
+        _lastCloudPullAt = Date.now();
+        if (data.error === 'WRONG_PIN') {
+          updateTopbarSyncIndicator('offline');
+          return { ok: false, status: 'wrong_pin' };
+        }
         if (data.found && data.profileJson) {
           const parsed = JSON.parse(data.profileJson);
-          applyCloudProfileToStore(parsed);
+          _isApplyingCloudProfile = true;
+          try {
+            applyCloudProfileToStore(parsed);
+          } finally {
+            _isApplyingCloudProfile = false;
+          }
+          updateTopbarSyncIndicator('synced', new Date().toTimeString().slice(0, 5));
           return { ok: true, status: 'restored' };
         }
+        updateTopbarSyncIndicator('synced', new Date().toTimeString().slice(0, 5));
         return { ok: true, status: 'new_profile' };
       } catch (e) {
+        updateTopbarSyncIndicator('offline');
         return { ok: true, status: 'offline' };
+      } finally {
+        _cloudPullInFlight = false;
       }
     }
+
+    async function autoBackgroundCloudPull(force = false) {
+      const name = (getMemberName() || '').trim().replace(/\s+/g, ' ');
+      const pin = getMemberPin();
+      if (!name || !pin || !SYNC_WEBHOOK_URL) {
+        updateTopbarSyncIndicator('local');
+        return;
+      }
+      if (!force && (Date.now() - _lastCloudPullAt) < 30000) return;
+      const res = await pullMemberCloudProfile(name, pin);
+      if (res && res.ok) {
+        // Nếu máy hiện tại có tiến độ cục bộ (vd: Bài tập 1.1 vừa làm trước bản cập nhật) chưa lên Cloud → đẩy gộp lên ngay
+        const hasLocalN3 = typeof loadN3ExProgress === 'function' && Object.keys(loadN3ExProgress() || {}).length > 0;
+        if (res.status === 'new_profile' || _cloudDirty || hasLocalN3) {
+          pushMemberCloudProfile(true);
+        }
+      }
+    }
+
+    // Auto-pull on page boot, tab resume, and reconnect; keepalive flush on tab hide/close
+    setTimeout(() => autoBackgroundCloudPull(true), 1200);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') flushCloudProfileKeepalive();
+      else if (document.visibilityState === 'visible') autoBackgroundCloudPull(false);
+    });
+    window.addEventListener('pagehide', flushCloudProfileKeepalive);
+    window.addEventListener('online', () => {
+      if (_cloudDirty) pushMemberCloudProfile(true);
+      autoBackgroundCloudPull(true);
+    });
 
     async function manualTwoWayCloudSync() {
       const name = getMemberName();
@@ -19555,7 +19768,137 @@
             }).join('')}
           </div>
         </div>
+
+        <!-- QUẢN LÝ TÀI KHOẢN CLOUD & CẤP LẠI MÃ PIN (CHỈ ADMIN) -->
+        <div class="bento-card p-4 sm:p-5 space-y-3 border-2 border-amber-400/45">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider text-amber-900">BẢO MẬT &amp; HỖ TRỢ HỌC VIÊN (CHỈ ADMIN)</div>
+              <h3 class="text-sm sm:text-base font-black text-[#1F261A]">Quản lý Tài khoản Cloud &amp; Cấp lại Mã PIN</h3>
+              <p class="text-[11px] text-[#525E48]">Xem toàn bộ tài khoản đã đồng bộ, kiểm tra PIN hoặc cấp lại PIN mới mà <b>giữ nguyên 100% dữ liệu học</b>.</p>
+            </div>
+            <button type="button" onclick="loadAdminCloudProfiles(true)" class="pill-btn px-3.5 py-1.5 text-xs font-extrabold forest-pill-btn">↻ Tải danh sách tài khoản</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="admin-profile-search" type="text" oninput="renderAdminCloudProfilesList()" placeholder="Tìm nhanh theo tên học viên (vd: Cẩm ly)..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-white border border-[#445E27]/20 text-xs font-semibold focus:outline-none" />
+            <span id="admin-profile-status" class="text-[11px] font-bold text-[#525E48]">Bấm "Tải danh sách tài khoản" để xem từ Google Sheet.</span>
+          </div>
+          <div id="admin-cloud-profiles-box" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
       `;
+      if (Array.isArray(window._adminCloudProfilesCache)) {
+        renderAdminCloudProfilesList();
+      } else {
+        loadAdminCloudProfiles(false);
+      }
+    }
+
+    window._adminCloudProfilesCache = null;
+    window._adminPinRevealSet = new Set();
+
+    async function loadAdminCloudProfiles(showFeedback = false) {
+      if (!isAdminUnlocked()) return;
+      const st = document.getElementById('admin-profile-status');
+      const box = document.getElementById('admin-cloud-profiles-box');
+      if (!SYNC_WEBHOOK_URL || !/^https?:\/\//i.test(SYNC_WEBHOOK_URL.trim())) {
+        if (st) st.textContent = 'Chưa gắn link Google Apps Script.';
+        return;
+      }
+      if (st) st.textContent = '⏳ Đang tải danh sách tài khoản từ Google Sheet...';
+      try {
+        const sep = SYNC_WEBHOOK_URL.includes('?') ? '&' : '?';
+        const url = `${SYNC_WEBHOOK_URL.trim()}${sep}action=list_profiles&adminPin=${encodeURIComponent(ADMIN_PIN)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.error === 'UNAUTHORIZED') {
+          if (st) st.textContent = '❌ Sai quyền Admin trên máy chủ.';
+          return;
+        }
+        if (!data || !Array.isArray(data.profiles)) {
+          if (st) st.textContent = '⚠️ Google Apps Script chưa bật action list_profiles — hãy cập nhật đoạn mã Apps Script mới nhất.';
+          if (box) box.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950">Google Sheet hiện tại chưa có hàm <code>list_profiles</code> &amp; <code>admin_reset_pin</code>. Hãy dán đoạn mã Apps Script mới nhất và chọn <b>Triển khai → Quản lý bản triển khai → Phiên bản mới</b>.</div>`;
+          return;
+        }
+        window._adminCloudProfilesCache = data.profiles;
+        if (st) st.textContent = `✅ Đã tải ${data.profiles.length} tài khoản Cloud`;
+        renderAdminCloudProfilesList();
+        if (showFeedback) showToast(`Đã tải ${data.profiles.length} tài khoản từ Google Sheet!`, 'success');
+      } catch (e) {
+        if (st) st.textContent = '❌ Không kết nối được Google Sheet lúc này.';
+      }
+    }
+
+    function toggleAdminRevealPin(nameKey) {
+      if (window._adminPinRevealSet.has(nameKey)) window._adminPinRevealSet.delete(nameKey);
+      else window._adminPinRevealSet.add(nameKey);
+      renderAdminCloudProfilesList();
+    }
+
+    async function adminResetMemberPin(memberName) {
+      if (!isAdminUnlocked()) return;
+      const newPin = prompt(`Nhập Mã PIN mới (4–8 ký tự) cho tài khoản "${memberName}":\n(Toàn bộ tiến độ SRS, câu sai, Memo của học viên sẽ được giữ nguyên 100%)`);
+      if (newPin === null) return;
+      const cleanPin = String(newPin).trim();
+      if (cleanPin.length < 4 || cleanPin.length > 12) {
+        showToast('Mã PIN mới cần từ 4 đến 12 ký tự!', 'error');
+        return;
+      }
+      try {
+        const res = await fetch(SYNC_WEBHOOK_URL.trim(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'admin_reset_pin',
+            adminPin: ADMIN_PIN,
+            memberName,
+            newPin: cleanPin
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) {
+          showToast('❌ Không thể cấp lại PIN: ' + (data.error || ('HTTP ' + res.status)), 'error');
+          return;
+        }
+        showToast(`✅ Đã đổi Mã PIN của "${memberName}" thành "${cleanPin}" (giữ nguyên 100% dữ liệu)!`, 'success');
+        await loadAdminCloudProfiles(false);
+      } catch (e) {
+        showToast('❌ Lỗi kết nối khi cấp lại Mã PIN.', 'error');
+      }
+    }
+
+    function renderAdminCloudProfilesList() {
+      const box = document.getElementById('admin-cloud-profiles-box');
+      if (!box) return;
+      const list = Array.isArray(window._adminCloudProfilesCache) ? window._adminCloudProfilesCache : [];
+      const q = (document.getElementById('admin-profile-search')?.value || '').trim().toLowerCase();
+      const filtered = q ? list.filter((p) => String(p.name || '').toLowerCase().includes(q)) : list;
+      if (!filtered.length) {
+        box.innerHTML = `<div class="p-4 text-center text-xs text-[#525E48] rounded-xl bg-white/70 border border-dashed border-[#445E27]/20">Không có tài khoản nào khớp.</div>`;
+        return;
+      }
+      box.innerHTML = filtered.map((p) => {
+        const key = String(p.name || '');
+        const revealed = window._adminPinRevealSet.has(key);
+        const pinDisplay = revealed ? escapeHtml(String(p.pin || '(trống)')) : '••••••';
+        const kb = p.sizeBytes ? `${Math.max(1, Math.round(p.sizeBytes / 1024))} KB` : 'Có dữ liệu';
+        return `
+          <div class="p-3 rounded-2xl bg-white border border-[#445E27]/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="min-w-0 space-y-0.5">
+              <div class="font-extrabold text-[#1F261A] flex items-center gap-2 flex-wrap">
+                <span>${escapeHtml(key)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#EEF1DC] text-[#354B1D] text-[10px] font-mono font-bold">PIN: ${pinDisplay}</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">${kb}</span>
+              </div>
+              ${p.updatedAt ? `<div class="text-[10px] text-[#525E48]">Đồng bộ gần nhất: ${escapeHtml(String(p.updatedAt).slice(0, 19).replace('T', ' '))}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="toggleAdminRevealPin(${jsSingleQuote(key)})" class="pill-btn px-2.5 py-1 text-[11px] font-bold bg-[#EEF1DC] hover:bg-[#dfe6c2] text-[#354B1D]">${revealed ? 'Ẩn PIN' : 'Xem PIN'}</button>
+              <button type="button" onclick="adminResetMemberPin(${jsSingleQuote(key)})" class="pill-btn px-3 py-1 text-[11px] font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300">Cấp lại PIN</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function exportAdminCsv() {
@@ -25795,8 +26138,9 @@
     function loadN3ExProgress() {
       try { return JSON.parse(localStorage.getItem(N3_EX_PROGRESS_KEY) || '{}'); } catch (e) { return {}; }
     }
-    function saveN3ExProgress(data) {
+    function saveN3ExProgress(data, skipCloudPush = false) {
       try { localStorage.setItem(N3_EX_PROGRESS_KEY, JSON.stringify(data || {})); } catch (e) {}
+      if (!skipCloudPush && typeof scheduleCloudProfilePush === 'function') scheduleCloudProfilePush();
     }
 
     function getN3ReviewListData() {
@@ -25804,7 +26148,7 @@
       const kanjiRaw = [
         ['広告','こうこく','Quảng cáo'],['複数','ふくすう','Số nhiều, nhiều'],['横','よこ','Ngang (bên cạnh)'],['自然','しぜん','Tự nhiên'],
         ['呼吸','こきゅう','Hô hấp'],['駐車','ちゅうしゃ','Đỗ xe'],['肩','かた','Vai'],['湖','みずうみ','Hồ'],
-        ['現在','げんざい','Hiện tại'],['方向','ほうこう','Phương hướng'],['記録','きろく','Sự ghi chép'],['預け','あずけ','Gửi, nhờ cậy'],
+        ['現在','げんざい','Hiện tại'],['方向','ほうこう','Phương hướng'],['記録','きろく','Sự ghi chép'],['預ける','あずける','Gửi nhờ, ký gửi (tiền, hành lý)'],
         ['過去','かこ','Quá khứ'],['計算','けいさん','Tính toán'],['命令','めいれい','Mệnh lệnh'],['複雑','ふくざつ','Phức tạp'],
         ['帰宅','きたく','Việc về nhà'],['制服','せいふく','Đồng phục'],['血圧','けつあつ','Huyết áp'],['退院','たいいん','Sự xuất viện'],
         ['調査','ちょうさ','Điều tra, khảo sát'],['最初','さいしょ','Đầu tiên, trước tiên'],['家具','かぐ','Đồ gỗ; đồ đạc trong nhà'],['昼食','ちゅうしょく','Bữa trưa'],
@@ -25815,10 +26159,10 @@
         ['逃げる','にげる','Trốn chạy'],['飾る','かざる','Trang trí'],['冷える','ひえる','Nguội đi'],['困る','こまる','Khó khăn'],
         ['煮える','にえる','Chín; nhừ'],['打つ','うつ','Đánh'],['泣く','なく','Khóc'],['包む','つつむ','Gói vào; bọc vào, vây quanh'],
         ['生える','はえる','Mọc lên, sinh sôi'],['薄い','うすい','Mỏng'],['若い','わかい','Trẻ'],['厚い','あつい','Dày'],
-        ['恋しい','こいしい','Được yêu mến, nhung nhớ'],['丸い','まるい','Tròn'],['遅い','おそい','Chậm, muộn'],['浅い','あさい','Nông cạn'],
+        ['恋しい','こいしい','Nhớ nhung, thương nhớ (quê hương, người thân)'],['丸い','まるい','Tròn'],['遅い','おそい','Chậm, muộn'],['浅い','あさい','Nông cạn'],
         ['低い','ひくい','Thấp'],['短い','みじかい','Ngắn'],['細い','ほそい','Thon dài'],['一般的','いっぱんてき','Phổ biến; chung'],
         ['確か','たしか','Chắc là, chính xác'],['高価','こうか','Đắt'],['砂','すな','Cát'],['涙','なみだ','Nước mắt'],
-        ['返す','かえす','Trả lại, trở lại'],['降りる','おりる','Xuống (xe, núi)']
+        ['返す','かえす','Trả lại (đồ đã mượn)'],['降りる','おりる','Xuống (xe, núi)']
       ];
       const vocabRaw = [
         // Nhóm 1: Xuất hiện >3 lần (1-48)
@@ -25839,7 +26183,7 @@
         ['我慢','がまん','Nhẫn nại; chịu đựng','3 lần'],['指定','してい','Sự chỉ định','3 lần'],['目標','もくひょう','Mục tiêu','3 lần'],['穴','あな','Lỗ','3 lần'],
         ['合計','ごうけい','Tổng cộng','3 lần'],['制限','せいげん','Hạn chế, giới hạn','3 lần'],['観察','かんさつ','Sự quan sát','3 lần'],['延期','えんき','Sự trì hoãn','3 lần'],
         ['活動','かつどう','Hoạt động','3 lần'],['禁止','きんし','Sự cấm','3 lần'],['滞在','たいざい','Sự lưu lại','3 lần'],['進行','しんこう','Tiến triển','3 lần'],
-        ['同級生','どうきゅうせい','Bạn cùng lớp','3 lần'],['想像','そうぞう','Sự tưởng tượng','3 lần'],['満足','まんぞく','Thỏa mãn, hài lòng','3 lần'],['感激','かんげき','Sự cảm động','3 lần'],
+        ['同級生','どうきゅうせい','Bạn cùng lớp','3 lần'],['想像','そうぞう','Sự tưởng tượng','3 lần'],['満足','まんぞく','Thỏa mãn, hài lòng','3 lần'],['感激','かんげき','Cảm kích, xúc động sâu sắc (mạnh hơn 感動)','3 lần'],
         ['報告','ほうこく','Báo cáo','3 lần'],['欠点','けってん','Nhược điểm','3 lần'],['健康','けんこう','Sức khỏe','3 lần'],['希望','きぼう','Sự hy vọng; kỳ vọng','3 lần'],
         ['登場','とうじょう','Xuất hiện','3 lần'],['納得','なっとく','Hiểu, tâm phục khẩu phục','3 lần'],['差','さ','Sự khác biệt; khoảng cách','3 lần'],['感覚','かんかく','Cảm giác','3 lần'],
         ['影響','えいきょう','Sự ảnh hưởng','3 lần'],['加える','くわえる','Thêm vào','3 lần'],['溺れる','おぼれる','Chết đuối; chìm đắm','3 lần'],['草臥れる','くたびれる','Mệt mỏi; kiệt sức','3 lần'],
@@ -25865,38 +26209,12 @@
         ['詳しい','くわしい','Biết rõ; tường tận, chi tiết','2 lần'],['お互いに','おたがいに','Lẫn nhau; từ cả hai phía','2 lần'],['単純','たんじゅん','Đơn giản','2 lần'],['具体的','ぐたいてき','Cụ thể; rõ ràng','2 lần'],
         ['当然','とうぜん','Đương nhiên; dĩ nhiên','2 lần'],['うろうろ','うろうろ','Đi đi lại lại; quanh quẩn','2 lần'],['スピーチ','スピーチ','Bài diễn văn; diễn thuyết','2 lần'],['アンケート','アンケート','Bản điều tra, khảo sát','2 lần']
       ];
-      const grammarRaw = [
-        ['Vてみる','Thử làm gì đó'],['ごろ／くらい','Khoảng...'],['なら','Nếu...'],['のに','Mặc dù...'],
-        ['場合は','Trường hợp..., khi...'],['そうです','Nghe nói...'],['つもりです','Sẽ / định làm gì'],['のが／のは／のを','Việc mà..., người mà... (danh từ hóa động từ)'],
-        ['ようになって','Trở nên...'],['からこそ','Chính vì...'],['からには','Một khi đã... thì...'],['ぶり','Sau... (một thời gian dài)'],
-        ['ぎみ','Có vẻ hơi..., có cảm giác...'],['たまらない','...vô cùng, ...không chịu nổi'],['途中で','Giữa chừng..., trên đường...'],['らしい','Có vẻ, hình như...'],
-        ['みたい','Có vẻ..., trông như...'],['ものか／もんか','Không đời nào..., nhất định không...'],['ものだ','Đã từng làm..., (hồi đó) thường làm...'],['として','Với tư cách là..., như là...'],
-        ['Vますかける','Làm dở..., vẫn đang...'],['べき','Nên..., phải làm...'],['くらい／ぐらい〜はない','Không có... bằng..., không có... như...'],['〜ば〜ほど','Càng... càng...'],
-        ['かねない','Có thể..., có nguy cơ...'],['とともに','Cùng với..., đồng thời'],['まま','Giữ nguyên trạng thái'],['ながら','Vừa... vừa...'],
-        ['Vたい＋だけ','Bao nhiêu cũng được, tùy thích'],['始める','Bắt đầu...'],['終わる','...xong, hoàn thành'],['続ける','Tiếp tục..., liên tục...'],
-        ['直す','...lại, làm lại...'],['出す','Bắt đầu..., đột nhiên...'],['ことか／ことだろう','Thật là... biết mấy, vô cùng...'],['そうもない／そうにない','Khó mà... / Chắc không thể...'],
-        ['なんか','Như là..., chẳng hạn như...'],['しかない','Không còn cách nào khác..., chỉ có thể...'],['だらけ','Đầy..., toàn là...'],['だけでなく','Không chỉ... mà còn...'],
-        ['一方で','Nhưng mặt khác thì...'],['たびに','Cứ mỗi khi / mỗi lần...'],['うちに','Trong lúc... tranh thủ...'],['間に','Trong khi, trong lúc...'],
-        ['向けに','Dành cho..., hướng tới...'],['最中に','Đúng lúc đang..., trong lúc đang...'],['ついでに','Nhân tiện..., tiện thể...'],['かわりに','Thay vì, thay cho...'],
-        ['ところで','Nhân tiện thì / Chuyển chủ đề...'],['たとたん','Vừa mới... thì ngay lập tức...'],['としたら／とすると／とすれば','Giả sử... / Nếu... thì...'],['といえば／といったら','Nếu nói về... thì...'],
-        ['のように／のような','Như..., như là... (đưa ví dụ)'],['がち','Thường hay... (xu hướng xấu)'],['に対して','Với..., đối với..., trái ngược với...'],['に関して','Liên quan đến...'],
-        ['にとって','Đối với..., theo quan điểm của...'],['について','Về..., liên quan đến...'],['につれて','Càng... càng...'],['に応じた','Ứng với..., phù hợp với...'],
-        ['に比べて','So với...'],['に際して','Khi..., nhân dịp..., nhân cơ hội...'],['につき','Ứng với..., với mỗi..., vì lý do...'],['にわたって','Trải dài..., trên toàn..., suốt...'],
-        ['に決まってる','Chắc chắn sẽ...'],['に違いない','Chắc chắn là...'],['はず','Chắc chắn... (có cơ sở)'],['はずがない','Không thể nào..., làm sao có thể...'],
-        ['〜から〜にかけて','Từ khoảng... đến khoảng...'],['ずに','...mà không...'],['つもりだった','Tưởng là..., cứ nghĩ là...'],['せいで','Tại..., vì..., do... (tiêu cực)'],
-        ['において／における','Tại..., ở..., trong...'],['によって／による／により','Thông qua, bằng, dựa trên, do...'],['をきっかけに','Nhờ... mà..., do... mà...'],['上に','Không chỉ... mà còn...'],
-        ['さえ〜ば／なら','Chỉ cần... là đủ'],['たとえ〜も','Dù có... thì cũng...'],['〜はもちろん〜も','Không chỉ N1 mà còn N2 cũng...'],['ほど〜ない','Không... bằng...'],
-        ['っぽい','Giống như là..., trông giống...'],['を問わず','Không kể..., bất kể...'],['を込めて','Bằng cả..., với tất cả...'],['を通して','Thông qua, qua, suốt...'],
-        ['を中心に','Tập trung vào..., lấy... làm trung tâm'],['ようとする','Cố gắng làm..., định làm...'],['ことになっている','Được quy định..., quy định là...'],['ようとしない','Không chịu làm..., không có ý định làm...'],
-        ['ために','Do..., để...'],['おかげで','Nhờ vào..., nhờ có... (tích cực)'],['ように言われる','Được / bị nói là làm / không làm...'],['ようがない','Không cách nào để / Không thể...'],
-        ['ばかり','Càng ngày càng..., chỉ toàn...'],['ばかりでなく','Không chỉ... mà còn...'],['ことはない','Không cần phải...'],['ことがある／こともある','Thỉnh thoảng cũng..., đôi khi...'],
-        ['わけがない','Chắc chắn không..., không thể nào...'],['わけではない','Không hẳn là...'],['とは限らない','Không hẳn là..., không phải lúc nào cũng...'],['ということだ','Tức là..., nghe nói là...'],
-        ['からでないと','Nếu chưa làm A thì không thể làm B'],['おそれがある','E rằng..., có nguy cơ...'],['のではないだろうか','Không phải là / chẳng phải là... hay sao?']
-      ];
+      const kanjiHvMap = {"広告":"QUẢNG CÁO","複数":"PHỨC SỐ","横":"HOÀNH","自然":"TỰ NHIÊN","呼吸":"HÔ HẤP","駐車":"TRÚ XA","肩":"KIÊN","湖":"HỒ","現在":"HIỆN TẠI","方向":"PHƯƠNG HƯỚNG","記録":"KÝ LỤC","預ける":"DỰ","過去":"QUÁ KHỨ","計算":"KẾ TOÁN","命令":"MỆNH LỆNH","複雑":"PHỨC TẠP","帰宅":"QUY TRẠCH","制服":"CHẾ PHỤC","血圧":"HUYẾT ÁP","退院":"THOÁI VIỆN","調査":"ĐIỀU TRA","最初":"TỐI SƠ","家具":"GIA CỤ","昼食":"TRÚ THỰC","腰":"YÊU","朝食":"TRIÊU THỰC","留守":"LƯU THỦ","影":"ẢNH","裏":"LÝ","薬局":"DƯỢC CỤC","追う":"TRUY","押す":"ÁP","指す":"CHỈ","示す":"THỊ","割れる":"CÁT","投げる":"ĐẦU","伸ばす":"THÂN","表す":"BIỂU","焼く":"THIÊU","回す":"HỒI","逃げる":"ĐÀO","飾る":"SỨC","冷える":"LÃNH","困る":"KHỐN","煮える":"CHỬ","打つ":"ĐẢ","泣く":"KHẤP","包む":"BAO","生える":"SINH","薄い":"BẠC","若い":"NHƯỢC","厚い":"HẬU","恋しい":"LUYẾN","丸い":"HOÀN","遅い":"TRÌ","浅い":"THIỂN","低い":"ĐÊ","短い":"ĐOẢN","細い":"TẾ","一般的":"NHẤT BAN ĐÍCH","確か":"XÁC","高価":"CAO GIÁ","砂":"SA","涙":"LỆ","返す":"PHẢN","降りる":"GIÁNG"};
+      const grammarRaw = [["〜てみる","Vて + みる","Thử làm gì đó","新しいラーメン屋に行ってみました。","Tôi đã thử đi đến quán ramen mới."],["〜ごろ／〜くらい","Thời điểm + ごろ ／ Khoảng thời gian・Số lượng + くらい","Khoảng... (thời điểm / số lượng)","明日3時ごろに電話します。","Ngày mai khoảng 3 giờ tôi sẽ gọi điện."],["〜なら","Thể thường (bỏ だ) / N + なら","Nếu là..., nếu nói về...","日本へ行くなら、春がいいですよ。","Nếu đi Nhật thì mùa xuân là đẹp nhất."],["〜のに","V・いA(thể thường) / なAな / Nな + のに","Mặc dù... nhưng lại...","約束したのに、彼は来なかった。","Mặc dù đã hứa nhưng anh ấy không đến."],["〜場合は","Vる・Vた・Vない / いA / なAな / Nの + 場合は","Trường hợp..., khi...","雨の場合は、試合を中止します。","Trường hợp trời mưa sẽ hủy trận đấu."],["〜そうです (Nghe nói)","Thể thường + そうです","Nghe nói là...","天気予報によると、明日は雪が降るそうです。","Theo dự báo thời tiết, nghe nói ngày mai có tuyết rơi."],["〜つもりです","Vる / Vない + つもりです","Dự định sẽ / không làm gì","来年はN2を受けるつもりです。","Năm sau tôi dự định sẽ thi N2."],["〜のが／〜のは／〜のを","V(thể thường) + のが / のは / のを","Việc mà... (danh từ hóa động từ)","日本語を話すのは楽しいです。","Việc nói tiếng Nhật rất vui."],["〜ようになる","Vる(khả năng) / Vない + ようになる","Trở nên có thể / thay đổi thói quen","毎日練習して、漢字が読めるようになった。","Nhờ luyện mỗi ngày tôi đã trở nên đọc được chữ Hán."],["〜からこそ","Thể thường (N/なA bỏ だ) + からこそ","Chính vì... nên mới...","難しいからこそ、挑戦する価値がある。","Chính vì khó nên mới đáng để thử thách."],["〜からには","Thể thường (Nである) + からには","Một khi đã... thì nhất định...","約束したからには、最後まで守ります。","Một khi đã hứa thì tôi sẽ giữ lời đến cùng."],["〜ぶり","Khoảng thời gian + ぶり(に / のN)","Sau bao lâu (mới lại làm gì)","高校の友達に5年ぶりに会った。","Sau 5 năm tôi mới gặp lại bạn cấp 3."],["〜ぎみ","V(bỏ ます) / N + ぎみ","Có vẻ hơi..., có dấu hiệu hơi...","最近忙しくて、少し疲れぎみだ。","Gần đây bận rộn nên tôi hơi có vẻ mệt mỏi."],["〜てたまらない","Vて / いAくて / なAで + たまらない","...vô cùng, ...không chịu nổi","故郷の家族に会いたくてたまらない。","Tôi nhớ gia đình ở quê đến không chịu nổi."],["〜途中で","Vる / Nの + 途中で(に)","Giữa chừng..., trên đường...","駅へ行く途中で、先生に会った。","Trên đường ra ga tôi đã gặp thầy giáo."],["〜らしい","Thể thường (N/なA bỏ だ) + らしい","Có vẻ, nghe nói là / Đúng chất...","外が暗いから、雨が降るらしい。","Ngoài trời tối rồi nên có vẻ sắp mưa."],["〜みたいだ","Thể thường (N/なA bỏ だ) + みたいだ","Có vẻ như..., giống như...","今日は春みたいに暖かいですね。","Hôm nay ấm áp giống như mùa xuân vậy."],["〜ものか／〜もんか","V・いA(thể thường) / なAな + ものか","Không đời nào..., nhất định không...","あんな店、二度と行くものか。","Quán như thế không đời nào tôi quay lại lần 2."],["〜ものだ","Vた / Vる + ものだ","Đã từng thường làm... / Vốn dĩ là...","子どものころ、よく川で泳いだものだ。","Hồi nhỏ tôi thường hay bơi ở sông."],["〜として","N + として(は / も / のN)","Với tư cách là..., như là...","留学生として日本に来ました。","Tôi đến Nhật với tư cách là du học sinh."],["〜かける","V(bỏ ます) + かける／かけのN","Làm dở..., đang làm giữa chừng / Sắp...","食べかけのパンを机に置いたまま出かけた。","Tôi để nguyên miếng bánh ăn dở trên bàn rồi ra ngoài."],["〜べきだ","Vる + べきだ (する → すべき / するべき)","Nên..., phải làm (nghĩa vụ/lẽ thường)","約束の時間は守るべきだ。","Thời gian đã hứa thì nên tuân thủ."],["〜くらい〜はない","N + くらい(ぐらい)〜はない","Không có gì... bằng N","健康くらい大切なものはない。","Không có thứ gì quan trọng bằng sức khỏe."],["〜ば〜ほど","Vば・いAければ + Vる・いA + ほど","Càng... càng...","日本語は勉強すればするほど面白い。","Tiếng Nhật càng học càng thấy thú vị."],["〜かねない","V(bỏ ます) + かねない","Có nguy cơ..., e rằng có thể (kết quả xấu)","そんなにスピードを出したら、事故を起こしかねない。","Chạy nhanh thế kia thì có nguy cơ gây tai nạn đấy."],["〜とともに","Vる / N + とともに","Cùng với..., đồng thời với...","年をとるとともに、体力が落ちてきた。","Cùng với tuổi tác, thể lực cũng giảm dần."],["〜まま","Vた / Vない / いA / なAな / Nの + まま","Giữ nguyên trạng thái...","電気をつけたまま寝てしまった。","Tôi lỡ để nguyên đèn sáng rồi ngủ mất."],["〜ながら","V(bỏ ます) + ながら","Vừa làm V1 vừa làm V2 (cùng chủ ngữ)","音楽を聞きながら勉強しています。","Tôi vừa nghe nhạc vừa học bài."],["〜たいだけ","V(bỏ ます) + たいだけ","Bao nhiêu cũng được, thỏa thích...","バイキングなので、食べたいだけ食べてください。","Vì là buffet nên hãy ăn thỏa thích bao nhiêu cũng được."],["〜始める","V(bỏ ます) + 始める（はじめる）","Bắt đầu làm...","さっきから雨が降り始めました。","Từ lúc nãy trời đã bắt đầu mưa."],["〜終わる","V(bỏ ます) + 終わる（おわる）","Làm xong, hoàn thành...","この本をやっと読み終わりました。","Cuối cùng tôi cũng đọc xong cuốn sách này."],["〜続ける","V(bỏ ます) + 続ける（つづける）","Tiếp tục..., làm liên tục...","毎日30分、日本語を勉強し続けています。","Tôi tiếp tục học tiếng Nhật 30 phút mỗi ngày."],["〜直す","V(bỏ ます) + 直す（なおす）","Làm lại (cho đúng / tốt hơn)...","間違いが多いので、レポートを書き直した。","Vì nhiều lỗi sai nên tôi đã viết lại báo cáo."],["〜出す","V(bỏ ます) + 出す（だす）","Đột nhiên bắt đầu làm...","赤ちゃんが急に泣き出した。","Em bé đột nhiên òa khóc."],["〜ことか／〜ことだろう","V・いA(thể thường) / なAな + ことか","Biết bao nhiêu, thật là... biết mấy","合格できて、どんなにうれしいことか。","Đỗ được kỳ thi thật vui biết bao nhiêu."],["〜そうもない／〜そうにない","V(bỏ ます) + そうもない／そうにない","Khó mà..., xem chừng không thể...","この雨はすぐにはやみそうにない。","Cơn mưa này xem chừng không tạnh ngay được."],["〜なんか／〜なんて","N / Thể thường + なんか","Như là..., cỡ như... (hạ thấp / ví dụ)","私なんかまだまだ勉強が足りません。","Người như tôi vẫn còn học chưa đủ đâu."],["〜しかない","Vる + しかない","Không còn cách nào khác ngoài..., đành phải...","終電を逃したので、歩いて帰るしかない。","Lỡ chuyến tàu cuối rồi nên đành phải đi bộ về."],["〜だらけ","N + だらけ","Đầy rẫy..., toàn là... (sắc thái tiêu cực)","この作文は間違いだらけだ。","Bài văn này đầy rẫy lỗi sai."],["〜だけでなく","V・いA(thể thường) / なAな / N + だけでなく","Không chỉ... mà còn...","彼は英語だけでなく、日本語も上手だ。","Anh ấy không chỉ giỏi tiếng Anh mà tiếng Nhật cũng giỏi."],["〜一方で","Vる・Vている / いA / なAな・である / Nである + 一方で","Một mặt... mặt khác thì...","仕事が忙しい一方で、やりがいもある。","Công việc một mặt bận rộn, mặt khác cũng rất đáng làm."],["〜たびに","Vる / Nの + たびに","Cứ mỗi khi / mỗi lần...","この写真をみるたびに、大学時代を思い出す。","Cứ mỗi lần nhìn tấm ảnh này tôi lại nhớ thời đại học."],["〜うちに","Vる・Vている・Vない / いA / なAな / Nの + うちに","Trong lúc... tranh thủ... (trước khi thay đổi)","料理が温かいうちに食べてください。","Hãy ăn trong lúc món ăn còn nóng."],["〜間に","Vている / Nの + 間に(は)","Trong khoảng thời gian...","子どもが寝ている間に、掃除を済ませた。","Trong lúc con đang ngủ tôi đã dọn dẹp xong."],["〜向けに","N + 向けに／向けのN","Dành riêng cho đối tượng N","これは外国人向けに作られた教科書です。","Đây là giáo trình được biên soạn dành cho người nước ngoài."],["〜最中に","Vている / Nの + 最中に（さいちゅうに）","Đúng lúc đang... thì (xảy ra sự việc chen ngang)","会議の最中に、携帯が鳴ってしまった。","Đúng lúc đang họp thì điện thoại lỡ reo lên."],["〜ついでに","Vる・Vた / Nの + ついでに","Nhân tiện..., tiện thể...","銀行へ行くついでに、手紙を出してきた。","Nhân tiện đi ngân hàng tôi đã gửi thư luôn."],["〜かわりに","Vる / Nの + かわりに","Thay vì, thay cho / Đổi lại thì...","部長のかわりに、私が会議に出席します。","Tôi sẽ dự họp thay cho trưởng phòng."],["ところで","Câu 1。ところで、Câu 2","Nhân tiện thì... (chuyển sang chủ đề khác)","ところで、週末の予定は決まりましたか。","Nhân tiện, kế hoạch cuối tuần đã chốt chưa?"],["〜たとたん(に)","Vた + とたん(に)","Vừa mới... thì ngay lập tức (bất ngờ)","ドアを開けたとたん、猫が飛び出した。","Vừa mới mở cửa thì con mèo lao vọt ra."],["〜としたら／〜とすると","Thể thường + としたら／とすると／とすれば","Giả sử..., nếu cho rằng...","もし1億円当たったとしたら、何をしたいですか。","Giả sử trúng 100 triệu yên thì bạn muốn làm gì?"],["〜といえば／〜といったら","N + といえば／といったら","Nhắc tới N thì (liên tưởng ngay tới...)","日本の春の風物詩といえば、桜ですね。","Nhắc tới nét đặc trưng mùa xuân Nhật Bản thì chính là hoa anh đào."],["〜のように／〜のような","Nの / V(thể thường) + ように／ようなN","Giống như..., như là...","あなたのように日本語が上手になりたい。","Tôi muốn giỏi tiếng Nhật giống như bạn."],["〜がち","V(bỏ ます) / N + がち","Thường hay..., dễ bị... (xu hướng xấu)","冬は風邪をひきがちなので気をつけて。","Mùa đông rất hay bị cảm nên hãy cẩn thận nhé."],["〜に対して","N + に対して(は / も / のN)","Đối với... (hướng hành động) / Trái ngược với...","目上の人に対しては敬語を使うべきだ。","Đối với người bề trên thì nên dùng kính ngữ."],["〜に関して","N + に関して(は / も / のN)","Liên quan đến... (trang trọng hơn について)","この事件に関して、詳しい調査が行われた。","Một cuộc điều tra chi tiết liên quan đến vụ việc này đã được tiến hành."],["〜にとって","N(người / tổ chức) + にとって(は / も / のN)","Đối với... (đứng từ lập trường/góc nhìn của N)","私にとって、家族が一番大切です。","Đối với tôi, gia đình là quan trọng nhất."],["〜について","N + について(は / も / のN)","Về... (chủ đề bàn luận, tìm hiểu)","日本の文化について調べています。","Tôi đang tìm hiểu về văn hóa Nhật Bản."],["〜につれて","Vる / N + につれて","Càng... càng... (biến đổi tự nhiên theo chiều)","夏が近づくにつれて、日が長くなる。","Càng gần mùa hè thì ngày càng dài ra."],["〜に応じて","N + に応じて／に応じたN","Tùy theo..., ứng với..., phù hợp với...","能力に応じて給料が決まります。","Mức lương được quyết định tùy theo năng lực."],["〜に比べて","N + に比べて / V(thể thường)のに比べて","So với...","去年と比べて、今年は雪が多い。","So với năm ngoái, năm nay tuyết nhiều hơn."],["〜に際して","Vる / N(hành động) + に際して(は / のN)","Nhân dịp..., khi (sự kiện quan trọng)","お申し込みに際して、身分証明書が必要です。","Khi đăng ký cần có giấy tờ tùy thân."],["〜につき","N + につき","Vì lý do... (thông báo) / Với mỗi đơn vị N","工事中につき、立ち入り禁止です。","Vì đang thi công nên cấm vào."],["〜にわたって","N(thời gian / phạm vi) + にわたって／にわたるN","Trải dài suốt..., trên phạm vi rộng...","会議は3時間にわたって行われた。","Cuộc họp đã diễn ra suốt 3 tiếng đồng hồ."],["〜に決まっている","Thể thường (N/なA bỏ だ) + に決まっている","Chắc chắn là... (suy đoán chủ quan mạnh)","毎日頑張っているから、合格するに決まっている。","Vì ngày nào cũng cố gắng nên chắc chắn sẽ đỗ."],["〜に違いない","Thể thường (N/なA bỏ だ) + に違いない","Chắc chắn là..., không sai vào đâu được","カバンがあるから、彼はまだ教室にいるに違いない。","Vì có cặp sách ở đây nên chắc chắn anh ấy vẫn còn trong lớp."],["〜はずだ","V・いA(thể thường) / なAな / Nの + はずだ","Chắc chắn là... (có căn cứ logic)","昨日送ったから、明日届くはずだ。","Vì đã gửi hôm qua nên ngày mai chắc chắn sẽ tới."],["〜はずがない","V・いA(thể thường) / なAな / Nの + はずがない","Không thể nào có chuyện...","真面目な彼が嘘をつくはずがない。","Người nghiêm túc như anh ấy không thể nào nói dối được."],["〜から〜にかけて","N1 + から + N2 + にかけて","Từ khoảng N1 đến khoảng N2 (thời gian/địa điểm)","今夜から明日の朝にかけて雨が降るでしょう。","Từ tối nay đến sáng mai có lẽ trời sẽ mưa."],["〜ずに","Vない(bỏ ない) + ずに (する → せずに)","...mà không làm V (trang trọng hơn ないで)","朝ごはんを食べずに学校へ行った。","Tôi đã đi học mà không ăn sáng."],["〜つもりだった","Vる / Vた / Vない + つもりだった","Đã định làm... / Cứ tưởng là...","鍵を閉めたつもりだったが、開いていた。","Tôi cứ tưởng mình đã khóa cửa rồi nhưng hóa ra vẫn mở."],["〜せいで","V・いA(thể thường) / なAな / Nの + せいで／せいだ","Tại vì..., do... (nguyên nhân kết quả xấu)","寝坊したせいで、電車に乗り遅れた。","Tại vì ngủ quên nên tôi bị lỡ tàu điện."],["〜において／〜における","N + において(は / も) ／ における + N","Tại..., ở..., trong lĩnh vực... (trang trọng)","開会式は市民ホールにおいて行われます。","Lễ khai mạc được tổ chức tại hội trường thành phố."],["〜によって／〜による","N + によって / によるN / により","Do..., bởi..., tùy theo..., bằng phương tiện...","台風によって、多くの木が倒れた。","Do bão nên rất nhiều cây đã bị đổ."],["〜をきっかけに","N + をきっかけに(して)","Nhân cơ hội..., bắt nguồn từ bước ngoặt...","日本旅行をきっかけに、日本語を勉強し始めた。","Lấy chuyến du lịch Nhật làm cơ duyên, tôi bắt đầu học tiếng Nhật."],["〜上に","V・いA(thể thường) / なAな / Nの + 上に（うえに）","Không chỉ... mà còn thêm... (cùng chiều)","この店は安い上に、とてもおいしい。","Quán này đã rẻ lại còn rất ngon nữa."],["〜さえ〜ば","N + さえ + Vば / V(bỏ ます) + さえすれば","Chỉ cần... là đủ","体さえ元気であれば、何でもできる。","Chỉ cần cơ thể khỏe mạnh thì chuyện gì cũng làm được."],["たとえ〜ても","たとえ + Vても / いAくても / なA・Nでも","Cho dù có... đi nữa thì cũng...","たとえ失敗しても、あきらめません。","Cho dù có thất bại tôi cũng không bỏ cuộc."],["〜はもちろん〜も","N1 + はもちろん + N2 + も","N1 là đương nhiên, ngay cả N2 cũng...","彼は漢字はもちろん、敬語も完璧だ。","Anh ấy chữ Hán đã đành, ngay cả kính ngữ cũng hoàn hảo."],["〜ほど〜ない","N / Vる + ほど〜ない","Không... bằng...","今年の夏は去年ほど暑くない。","Mùa hè năm nay không nóng bằng năm ngoái."],["〜っぽい","V(bỏ ます) / N / いA(bỏ い) + っぽい","Trông giống như..., có vẻ hơi..., dễ bị...","最近忘れっぽくて困っています。","Gần đây tôi rất hay quên nên thật phiền."],["〜を問わず","N + を問わず（をとわず）","Không phân biệt..., bất kể...","年齢や性別を問わず、誰でも参加できます。","Không phân biệt tuổi tác giới tính, ai cũng có thể tham gia."],["〜を込めて","N(tình cảm) + を込めて（をこめて）","Gửi gắm tất cả..., bằng cả...","感謝の気持ちを込めて、手紙を書いた。","Tôi viết thư bằng tất cả tấm lòng biết ơn."],["〜を通して","N + を通して（をとおして）","Thông qua (trung gian) / Suốt (thời gian)","インターネットを通して、世界中のニュースがわかる。","Thông qua internet ta biết được tin tức khắp thế giới."],["〜を中心に","N + を中心に(して)","Lấy N làm trung tâm, tập trung vào N","駅を中心に、新しい店が増えている。","Lấy nhà ga làm trung tâm, các cửa hàng mới đang mọc lên."],["〜ようとする","V(thể ý chí よう) + とする","Định làm..., cố gắng làm...","家を出ようとしたとき、電話が鳴った。","Đúng lúc định ra khỏi nhà thì điện thoại reo."],["〜ことになっている","Vる / Vない + ことになっている","Được quy định là..., theo lịch là...","この部屋ではたばこを吸ってはいけないことになっている。","Trong phòng này theo quy định là không được hút thuốc."],["〜ようとしない","V(thể ý chí よう) + としない","Không hề có ý định / không chịu làm...","彼は人の話を聞こうとしない。","Anh ấy chẳng chịu nghe lời người khác nói."],["〜ために","Vる / Nの + ために (mục đích) • Thể thường + ために (nguyên nhân)","Để... (mục đích) / Do, vì... (nguyên nhân)","N2に合格するために、毎日勉強している。","Tôi học mỗi ngày để đỗ N2."],["〜おかげで","V・いA(thể thường) / なAな / Nの + おかげで","Nhờ vào..., nhờ có... (kết quả tích cực)","先生のおかげで、試験に合格できました。","Nhờ có thầy giáo mà tôi đã đỗ kỳ thi."],["〜ように言われる","Vる / Vない + ように言われる","Được / bị bảo là hãy làm / đừng làm...","医者に毎日運動するように言われた。","Tôi được bác sĩ dặn là phải tập thể dục mỗi ngày."],["〜ようがない","V(bỏ ます) + ようがない","Không có cách nào để..., không thể...","連絡先がわからないので、連絡しようがない。","Không biết thông tin liên lạc nên không có cách nào liên hệ."],["〜ばかり","Vる / Vている / N + ばかり","Chỉ toàn là... / Càng ngày càng... (Vるばかりだ)","弟はゲームばかりして勉強しない。","Em trai chỉ toàn chơi game mà không chịu học."],["〜ばかりでなく","V・いA(thể thường) / なAな / N + ばかりでなく","Không chỉ... mà còn...","このアプリは単語ばかりでなく、文法も学べる。","App này không chỉ học được từ vựng mà còn cả ngữ pháp."],["〜ことはない","Vる + ことはない","Không cần thiết phải làm...","まだ時間があるから、そんなに急ぐことはないよ。","Vẫn còn thời gian nên không cần phải vội thế đâu."],["〜ことがある／〜こともある","Vる / Vない + ことがある","Đôi khi cũng..., thỉnh thoảng có lúc...","忙しいときは、昼ごはんを食べないこともある。","Khi bận rộn, thỉnh thoảng tôi cũng bỏ bữa trưa."],["〜わけがない","V・いA(thể thường) / なAな / Nの + わけがない","Không thể nào có chuyện..., chắc chắn không...","1日で全部覚えられるわけがない。","Không thể nào nhớ hết tất cả chỉ trong 1 ngày được."],["〜わけではない","V・いA(thể thường) / なAな / Nの + わけではない","Không hẳn là... (phủ định một phần)","嫌いなわけではないが、今は食べたくない。","Không hẳn là ghét nhưng lúc này tôi không muốn ăn."],["〜とは限らない","Thể thường (N/なA bỏ だ) + とは限らない","Không hẳn là..., chưa chắc đã...","高いものが必ずしもいいとは限らない。","Đồ đắt chưa chắc đã nhất định là đồ tốt."],["〜ということだ","Thể thường + ということだ","Tức là..., nghe nói là...","明日の会議は中止になったということだ。","Nghe nói cuộc họp ngày mai đã bị hủy rồi."],["〜てからでないと","Vて + からでないと〜ない","Nếu không làm A trước thì không thể làm B","実物を見てからでないと、買うかどうか決められない。","Nếu không xem hàng thật trước thì không thể quyết định mua hay không."],["〜おそれがある","Vる / Nの + おそれがある","Có nguy cơ..., e rằng sẽ... (sự việc xấu)","大雨が降ると、川があふれるおそれがある。","Nếu mưa lớn thì có nguy cơ sông bị tràn bờ."],["〜のではないだろうか","V・いA(thể thường) / なAな / Nな + のではないだろうか","Chẳng phải là... hay sao? (nêu ý kiến nhẹ nhàng)","もう少し話し合ったほうがいいのではないだろうか。","Chẳng phải là nên bàn bạc thêm một chút sẽ tốt hơn sao?"]];
       window._n3RevListCache = {
-        kanji: kanjiRaw.map((r, i) => ({ id: `n3k_${String(i + 1).padStart(2, '0')}`, jp: r[0], reading: r[1], meaning: r[2], group: 'Hán tự trọng yếu N3' })),
+        kanji: kanjiRaw.map((r, i) => ({ id: `n3k_${String(i + 1).padStart(2, '0')}`, jp: r[0], reading: r[1], hv: kanjiHvMap[r[0]] || '', meaning: r[2], group: 'Hán tự trọng yếu N3' })),
         vocab: vocabRaw.map((r, i) => ({ id: `n3v_${String(i + 1).padStart(3, '0')}`, jp: r[0], reading: r[1], meaning: r[2], freq: r[3], group: `Tần suất thi: ${r[3]}` })),
-        grammar: grammarRaw.map((r, i) => ({ id: `n3g_${String(i + 1).padStart(3, '0')}`, pattern: r[0], jp: r[0], reading: r[0], meaning: r[1], group: 'Ngữ pháp trọng yếu N3' }))
+        grammar: grammarRaw.map((r, i) => ({ id: `n3g_${String(i + 1).padStart(3, '0')}`, pattern: r[0], jp: r[0], connection: r[1], reading: r[1], meaning: r[2], exJp: r[3], exVi: r[4], group: 'Ngữ pháp trọng yếu N3' }))
       };
       return window._n3RevListCache;
     }
@@ -26427,6 +26745,8 @@
         let bodyHtml = '';
         if (mode === 'flashcard') {
           bodyHtml = renderUniversalFlashcardDeck(filtered, `n3rev_${sub}`);
+        } else if (mode === 'typing') {
+          bodyHtml = renderUniversalTypingListDeck(filtered, `n3rev_${sub}`, `Tổng ôn N3 (${sub})`);
         } else if (mode === 'quiz') {
           bodyHtml = renderUniversalInlineQuizDeck(filtered, `Tổng ôn N3 (${sub})`, 'refreshN3RevQuiz', 'meaning', 'n3rev');
         } else {
@@ -26438,17 +26758,58 @@
               ${paged.items.map((it) => {
                 const srsRec = store.srs?.[it.id];
                 const isMastered = !!(srsRec && (srsRec.reps || 0) >= 2 && (srsRec.intervalDays || 0) >= 3);
-                const speakTxt = it.reading || it.jp;
+                if (sub === 'grammar') {
+                  const speakPat = typeof cleanGrammarPatternForTts === 'function' ? cleanGrammarPatternForTts(it.pattern || it.jp) : (it.pattern || it.jp);
+                  return `
+                    <article class="kanji-card p-4 sm:p-5 space-y-2.5">
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="space-y-1 min-w-0">
+                          <div class="text-base sm:text-lg font-extrabold jp-font text-[#354B1D]">${applyFuriganaHtml(it.pattern || it.jp)}</div>
+                          <div class="text-xs sm:text-sm font-bold text-[#1F261A] recall-meaning" onclick="this.classList.toggle('revealed')">${escapeHtml(it.meaning)}</div>
+                          ${it.connection ? `<div class="text-[11px] font-bold text-[#445E27] bg-[#EEF1DC]/80 px-2.5 py-1 rounded-lg inline-block">Kết nối: ${escapeHtml(it.connection)}</div>` : ''}
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5 shrink-0">
+                          <div class="flex items-center gap-1">
+                            ${typeof renderBookmarkBtn === 'function' ? renderBookmarkBtn(it.id, it.pattern || it.jp, it.connection || '', it.meaning, 'Tổng ôn N3') : ''}
+                            ${getSrsStatusBadge(it.id)}
+                          </div>
+                          <div class="flex items-center gap-1">
+                            <button type="button" onclick="speakAndTrackItem(${jsSingleQuote(it.id)}, ${jsSingleQuote(speakPat)})" class="tts-btn px-2.5 py-1 rounded-full bg-white hover:bg-[#EEF1DC] border border-[#445E27]/20 text-xs font-extrabold text-[#1F261A]" title="Đọc mẫu ngữ pháp">🔊</button>
+                            <button type="button" onclick="toggleMasteredItem(${jsSingleQuote(it.id)})" class="pill-btn px-2.5 py-1 text-[11px] font-extrabold ${isMastered ? 'bg-emerald-700 text-white' : 'forest-pill-btn'}">${isMastered ? '✓ Đã thuộc' : '+ Thuộc'}</button>
+                          </div>
+                        </div>
+                      </div>
+                      ${it.exJp ? `
+                        <div onclick="speakAndTrackItem(${jsSingleQuote(it.id)}, ${jsSingleQuote(it.exJp)})" role="button" tabindex="0" class="cursor-pointer p-3 rounded-xl bg-[#EEF1DC]/75 hover:bg-white border border-[#445E27]/15 flex items-center justify-between gap-2 text-xs transition">
+                          <div class="min-w-0">
+                            <div class="jp-font font-bold text-[#1F261A]">${applyFuriganaHtml(it.exJp)}</div>
+                            <div class="text-[#525E48] mt-0.5">${escapeHtml(it.exVi || '')}</div>
+                          </div>
+                          <span class="w-7 h-7 rounded-full bg-white border border-[#445E27]/20 flex items-center justify-center shrink-0" title="Đọc câu ví dụ">🔊</span>
+                        </div>
+                      ` : ''}
+                      <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#445E27]/10">
+                        <button type="button" onclick="openGrammarDeepCard(${jsSingleQuote(it.pattern || it.jp)}, ${jsSingleQuote(it.connection || '')}, ${jsSingleQuote(it.meaning || '')}, ${jsSingleQuote(it.exJp || '')}, ${jsSingleQuote(it.exVi || '')}, ${jsSingleQuote(it.id || '')})" class="pill-btn px-3 py-1 text-[11px] font-extrabold bg-[#EEF1DC]/85 hover:bg-[#445E27] hover:text-white text-[#354B1D] border border-[#445E27]/20 inline-flex items-center gap-1.5 transition">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                          <span>Phân biệt dễ nhầm • Ví dụ JLPT</span>
+                        </button>
+                      </div>
+                      ${typeof renderPersonalNoteBox === 'function' ? renderPersonalNoteBox(it.id) : ''}
+                    </article>
+                  `;
+                }
+                const speakTxt = it.jp || it.reading;
                 return `
-                  <article class="kanji-card p-4 space-y-2">
+                  <article class="kanji-card p-4 sm:p-5 space-y-2">
                     <div class="flex items-start justify-between gap-2">
                       <div class="space-y-1 min-w-0">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="text-lg sm:text-xl font-black jp-font text-[#1F261A]">${applyFuriganaHtml(it.jp)}</span>
-                          ${it.freq ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${it.freq === '>3 lần' ? 'bg-rose-100 text-rose-900' : it.freq === '3 lần' ? 'bg-amber-100 text-amber-900' : 'bg-indigo-100 text-indigo-900'}">${it.freq === '>3 lần' ? '🔥 >3 lần thi' : it.freq === '3 lần' ? '⭐ 3 lần thi' : '📌 2 lần thi'}</span>` : ''}
+                        <div class="flex flex-wrap items-baseline gap-1.5">
+                          <span class="text-xl font-black jp-font text-[#1F261A]">${applyFuriganaHtml(it.jp)}</span>
+                          ${it.reading && it.reading !== it.jp ? `<span class="text-xs font-bold jp-font text-[#525E48] recall-reading" onclick="this.classList.toggle('revealed')">(${escapeHtml(it.reading)})</span>` : ''}
+                          ${it.hv ? `<span class="text-xs font-extrabold text-[#445E27]">• ${escapeHtml(it.hv)}</span>` : ''}
+                          ${it.freq ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${it.freq === '>3 lần' ? 'bg-rose-100 text-rose-900' : it.freq === '3 lần' ? 'bg-amber-100 text-amber-900' : 'bg-indigo-100 text-indigo-900'}">${it.freq === '>3 lần' ? '>3 lần thi' : it.freq === '3 lần' ? '3 lần thi' : '2 lần thi'}</span>` : ''}
                         </div>
-                        ${sub !== 'grammar' && it.reading && it.reading !== it.jp ? `<div class="text-xs font-bold jp-font text-[#445E27] recall-reading" onclick="this.classList.toggle('revealed')">${escapeHtml(it.reading)}</div>` : ''}
-                        <div class="text-xs sm:text-sm font-extrabold text-[#1F261A] recall-meaning" onclick="this.classList.toggle('revealed')">${escapeHtml(it.meaning)}</div>
+                        <div class="text-xs sm:text-sm font-bold text-[#1F261A] recall-meaning" onclick="this.classList.toggle('revealed')">${escapeHtml(it.meaning)}</div>
                       </div>
                       <div class="flex flex-col items-end gap-1.5 shrink-0">
                         <div class="flex items-center gap-1">
@@ -26456,10 +26817,17 @@
                           ${getSrsStatusBadge(it.id)}
                         </div>
                         <div class="flex items-center gap-1">
-                          <button type="button" onclick="speakAndTrackItem(${jsSingleQuote(it.id)}, ${jsSingleQuote(speakTxt)})" class="tts-btn px-2.5 py-1 rounded-full bg-[#EEF1DC] border border-[#445E27]/20 text-xs font-bold">🔊</button>
+                          <button type="button" onclick="speakAndTrackItem(${jsSingleQuote(it.id)}, ${jsSingleQuote(speakTxt)})" class="tts-btn px-2.5 py-1 rounded-full bg-white hover:bg-[#EEF1DC] border border-[#445E27]/20 text-xs font-extrabold">🔊</button>
                           <button type="button" onclick="toggleMasteredItem(${jsSingleQuote(it.id)})" class="pill-btn px-2.5 py-1 text-[11px] font-extrabold ${isMastered ? 'bg-emerald-700 text-white' : 'forest-pill-btn'}">${isMastered ? '✓ Đã thuộc' : '+ Thuộc'}</button>
                         </div>
                       </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#445E27]/10">
+                      <button type="button" onclick="openVocabDeepCard(${jsSingleQuote(it.jp)}, ${jsSingleQuote(it.reading || '')}, ${jsSingleQuote(it.hv || '')}, ${jsSingleQuote(it.meaning || '')}, ${jsSingleQuote(it.id || '')})" class="pill-btn px-3 py-1 text-[11px] font-extrabold bg-[#EEF1DC]/85 hover:bg-[#445E27] hover:text-white text-[#354B1D] border border-[#445E27]/20 inline-flex items-center gap-1.5 transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        <span>Ngữ cảnh • Gần nghĩa • Ví dụ JLPT</span>
+                      </button>
+                      ${typeof getVocabQuickBadgesHtml === 'function' ? getVocabQuickBadgesHtml(it.jp, it.reading) : ''}
                     </div>
                     ${typeof renderPersonalNoteBox === 'function' ? renderPersonalNoteBox(it.id) : ''}
                   </article>
@@ -26483,6 +26851,7 @@
                   <button type="button" onclick="uiState.n3RevViewMode='list'; renderCurrentRoute(false);" class="pill-btn px-3 py-1.5 text-xs font-extrabold ${mode === 'list' ? 'active' : 'bg-white border border-[#445E27]/20 text-[#1F261A]'}">📋 Danh sách</button>
                   <button type="button" onclick="uiState.n3RevViewMode='flashcard'; uiState.flashcardIndex=0; uiState.flashcardFlipped=false; renderCurrentRoute(false);" class="pill-btn px-3 py-1.5 text-xs font-extrabold ${mode === 'flashcard' ? 'active' : 'bg-white border border-[#445E27]/20 text-[#1F261A]'}">🃏 Flashcard 3D</button>
                   <button type="button" onclick="uiState.n3RevViewMode='quiz'; renderCurrentRoute(false);" class="pill-btn px-3 py-1.5 text-xs font-extrabold ${mode === 'quiz' ? 'active' : 'bg-white border border-[#445E27]/20 text-[#1F261A]'}">🎯 Trắc nghiệm</button>
+                  <button type="button" onclick="uiState.n3RevViewMode='typing'; renderCurrentRoute(false);" class="pill-btn px-3 py-1.5 text-xs font-extrabold inline-flex items-center gap-1 ${mode === 'typing' ? 'active' : 'bg-white border border-[#445E27]/20 text-[#1F261A]'}"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M7 16h10"/></svg><span>Luyện gõ (Excel)</span></button>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
@@ -27583,6 +27952,293 @@
         } else if (pe) {
           pe.classList.remove('hidden');
         }
+      };
+    })();
+  </script>
+  <script>
+    /* =====================================================================
+       UNIVERSAL EXCEL-STYLE TYPING LIST DRILL (Luyện gõ kiểm tra Hiragana)
+       - Ẩn toàn bộ Hiragana / Hán Việt / Nghĩa, chỉ hiện Từ/Kanji + ô nhập
+       - 2 chế độ: Kiểm tra tức thì từng dòng (khóa 1 lần) HOẶC Làm hết rồi nộp
+       - Hỗ trợ gõ Hiragana, Katakana hoặc Romaji (tự đổi sang Hiragana)
+       - Ghi SRS SM-2, Sổ câu hay sai, Thống kê & Làm lại các câu sai
+       ===================================================================== */
+    (function initUniversalTypingListEngine() {
+      const tStore = {
+        deckKey: '',
+        mode: 'instant', // 'instant' | 'exam'
+        fullItems: [],
+        items: [],
+        inputs: {},
+        results: {}, // idx -> { ok: bool, userVal: string, expected: string }
+        submitted: false,
+        wrongOnly: false,
+        title: ''
+      };
+
+      function normalizeHiraAnswer(raw) {
+        let s = String(raw || '').trim().toLowerCase();
+        if (!s) return '';
+        if (typeof romajiToHiragana === 'function' && /^[a-z\s\-']+$/.test(s)) {
+          const r = romajiToHiragana(s);
+          if (r) s = r;
+        }
+        if (typeof katakanaToHiragana === 'function') s = katakanaToHiragana(s);
+        return s.replace(/[\s　・･\(\)（）〜～\-ー。、,]/g, (m) => (m === 'ー' ? 'ー' : ''));
+      }
+
+      function extractExpectedReadings(it) {
+        const rawRead = it.reading || [it.onyomi, it.kunyomi].filter((v) => v && v !== '—').join(' / ') || '';
+        const headJp = String(it.kanji || it.jp || it.pattern || '').trim();
+        const cleaned = String(rawRead).replace(/\([^)]*\)/g, '').replace(/（[^）]*）/g, '');
+        const parts = cleaned.split(/[\/／・,、\s]+/).map((p) => p.replace(/\./g, '').trim()).filter(Boolean);
+        const normSet = new Set();
+        parts.forEach((p) => {
+          const n = normalizeHiraAnswer(p);
+          if (n) normSet.add(n);
+        });
+        const fullNorm = normalizeHiraAnswer(cleaned);
+        if (fullNorm) normSet.add(fullNorm);
+        // Chấp nhận cả gõ ra Kanji / từ gốc (khi bộ gõ tiếng Nhật tự chuyển sang Hán tự)
+        if (headJp) {
+          const headCleaned = headJp.replace(/\([^)]*\)/g, '').replace(/（[^）]*）/g, '').replace(/[〜～]/g, '').trim();
+          const headNorm = normalizeHiraAnswer(headCleaned);
+          if (headNorm) normSet.add(headNorm);
+          headCleaned.split(/[\/／・,、\s]+/).forEach((hp) => {
+            const hn = normalizeHiraAnswer(hp);
+            if (hn) normSet.add(hn);
+          });
+        }
+        return { display: rawRead || headJp, norms: Array.from(normSet) };
+      }
+
+      function checkRowAnswer(it, rawInput) {
+        const userNorm = normalizeHiraAnswer(rawInput);
+        const exp = extractExpectedReadings(it);
+        const ok = !!userNorm && exp.norms.includes(userNorm);
+        return { ok, userVal: String(rawInput || '').trim(), expected: exp.display };
+      }
+
+      function applyTypingOutcomeToSrs(it, ok, sourceTitle) {
+        if (!it) return;
+        if (it.id && typeof updateSrsItem === 'function') {
+          updateSrsItem(it.id, ok ? 4 : 1);
+        }
+        if (typeof recordQuizMetric === 'function') {
+          recordQuizMetric(1, ok ? 1 : 0, `Luyện gõ • ${sourceTitle || 'Từ vựng'}`);
+        }
+        if (!ok && typeof recordMistake === 'function') {
+          const head = it.jp || it.kanji || it.pattern || '';
+          const exp = extractExpectedReadings(it).display;
+          recordMistake({
+            id: it.id || ('typ_' + head),
+            prompt: `Gõ cách đọc Hiragana của: ${head}`,
+            options: [exp, '—', '—', '—'],
+            answerIndex: 0,
+            vocabNote: `${head} (${exp})${it.hv ? ' • ' + it.hv : ''} — ${it.meaning || ''}`,
+            explanation: `${head} đọc là 「${exp}」${it.hv ? ` (${it.hv})` : ''} — Nghĩa: ${it.meaning || ''}`
+          }, `Luyện gõ • ${sourceTitle || ''}`, 'typing');
+        }
+      }
+
+      window.setTypingListMode = function (m) {
+        tStore.mode = m === 'exam' ? 'exam' : 'instant';
+        tStore.inputs = {};
+        tStore.results = {};
+        tStore.submitted = false;
+        renderCurrentRoute(false);
+      };
+
+      window.resetTypingListSession = function (shuffle = false, wrongOnly = false) {
+        if (wrongOnly) {
+          const wrongItems = tStore.items.filter((_, idx) => tStore.results[idx] && !tStore.results[idx].ok);
+          if (!wrongItems.length) {
+            showToast('Không có câu sai nào để làm lại!', 'success');
+            return;
+          }
+          tStore.items = wrongItems;
+          tStore.wrongOnly = true;
+        } else {
+          tStore.items = shuffle ? [...tStore.fullItems].sort(() => Math.random() - 0.5) : [...tStore.fullItems];
+          tStore.wrongOnly = false;
+        }
+        tStore.inputs = {};
+        tStore.results = {};
+        tStore.submitted = false;
+        renderCurrentRoute(false);
+        setTimeout(() => document.getElementById('typing-inp-0')?.focus(), 60);
+      };
+
+      window.onTypingCellInput = function (idx, val) {
+        tStore.inputs[idx] = val;
+      };
+
+      window.checkSingleTypingRow = function (idx) {
+        if (tStore.results[idx]) return; // Khóa 1 lần, sai phải làm lượt khác cho nhớ!
+        const it = tStore.items[idx];
+        if (!it) return;
+        const inp = document.getElementById(`typing-inp-${idx}`);
+        const val = inp ? inp.value : (tStore.inputs[idx] || '');
+        if (!String(val).trim()) {
+          if (inp) inp.focus();
+          return;
+        }
+        tStore.inputs[idx] = val;
+        const res = checkRowAnswer(it, val);
+        tStore.results[idx] = res;
+        applyTypingOutcomeToSrs(it, res.ok, tStore.title);
+        if (res.ok && typeof speakJapanese === 'function' && store.settings?.autoSpeakAnswer) {
+          speakJapanese(it.jp || it.kanji || it.pattern || '');
+        }
+        renderCurrentRoute(false);
+        setTimeout(() => {
+          for (let n = idx + 1; n < tStore.items.length; n++) {
+            if (!tStore.results[n]) {
+              const nxt = document.getElementById(`typing-inp-${n}`);
+              if (nxt) { nxt.focus(); nxt.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+              break;
+            }
+          }
+        }, 40);
+      };
+
+      window.onTypingCellKeydown = function (ev, idx) {
+        if (ev.key !== 'Enter' || ev.isComposing) return;
+        ev.preventDefault();
+        if (tStore.mode === 'instant') {
+          window.checkSingleTypingRow(idx);
+        } else {
+          const nxt = document.getElementById(`typing-inp-${idx + 1}`);
+          if (nxt) { nxt.focus(); nxt.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        }
+      };
+
+      window.submitFullTypingExam = function () {
+        if (tStore.submitted) return;
+        let okCnt = 0, total = tStore.items.length;
+        tStore.items.forEach((it, idx) => {
+          const val = tStore.inputs[idx] || '';
+          const res = checkRowAnswer(it, val);
+          tStore.results[idx] = res;
+          if (res.ok) okCnt++;
+          applyTypingOutcomeToSrs(it, res.ok, tStore.title);
+        });
+        tStore.submitted = true;
+        renderCurrentRoute(false);
+        const pct = total ? Math.round((okCnt / total) * 100) : 0;
+        showToast(`Đã chấm bài Luyện gõ: ${okCnt}/${total} câu đúng (${pct}%)!`, pct >= 80 ? 'success' : 'info');
+      };
+
+      window.renderUniversalTypingListDeck = function (items, deckKey, titleLabel) {
+        const cleanList = (items || []).filter((it) => it && (it.jp || it.kanji || it.pattern));
+        if (tStore.deckKey !== deckKey || (!tStore.wrongOnly && tStore.fullItems.length !== cleanList.length)) {
+          tStore.deckKey = deckKey;
+          tStore.fullItems = [...cleanList];
+          tStore.items = [...cleanList];
+          tStore.inputs = {};
+          tStore.results = {};
+          tStore.submitted = false;
+          tStore.wrongOnly = false;
+          tStore.title = titleLabel || deckKey;
+        }
+        if (!tStore.items.length) {
+          return renderEmptyState('Chưa có mục nào để luyện gõ trong phần này.');
+        }
+
+        const total = tStore.items.length;
+        const checkedEntries = Object.values(tStore.results);
+        const checkedCnt = checkedEntries.length;
+        const okCnt = checkedEntries.filter((r) => r.ok).length;
+        const wrongCnt = checkedCnt - okCnt;
+        const pct = checkedCnt ? Math.round((okCnt / checkedCnt) * 100) : 0;
+
+        return `
+          <div class="bento-card p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-[#445E27]">CHẾ ĐỘ LUYỆN GÕ KIỂM TRA (KIỂU EXCEL)</div>
+                <h3 class="text-base sm:text-lg font-extrabold text-[#1F261A]">${escapeHtml(tStore.title)} (${total} mục${tStore.wrongOnly ? ' • Đang làm lại câu sai' : ''})</h3>
+                <p class="text-xs text-[#525E48]">Ẩn toàn bộ Hiragana, Hán Việt &amp; Nghĩa — gõ <b>Hiragana</b>, <b>Kanji</b> hoặc <b>Romaji</b> (tự chuyển) rồi nhấn <b>Enter</b>. Chỉ cho làm 1 lần, sai làm lại ở lượt sau!</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="setTypingListMode('instant')" class="pill-btn px-3 py-1.5 text-xs font-extrabold ${tStore.mode === 'instant' ? 'forest-pill-btn' : 'bg-white border border-[#445E27]/20 text-[#1F261A]'}">Chấm ngay từng dòng</button>
+                <button type="button" onclick="setTypingListMode('exam')" class="pill-btn px-3 py-1.5 text-xs font-extrabold ${tStore.mode === 'exam' ? 'forest-pill-btn' : 'bg-white border border-[#445E27]/20 text-[#1F261A]'}">Làm hết rồi nộp</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-[#EEF1DC]/80 border border-[#445E27]/15 text-xs">
+              <div class="flex flex-wrap items-center gap-3 font-extrabold">
+                <span class="text-[#1F261A]">Đã chấm: <b>${checkedCnt}/${total}</b></span>
+                <span class="text-emerald-800">✓ Đúng: <b>${okCnt}</b></span>
+                <span class="text-rose-700">✕ Sai: <b>${wrongCnt}</b></span>
+                ${checkedCnt ? `<span class="px-2 py-0.5 rounded-full bg-white border border-[#445E27]/20">${pct}%</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${wrongCnt > 0 ? `<button type="button" onclick="resetTypingListSession(false, true)" class="pill-btn px-3 py-1.5 text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white">Làm lại ${wrongCnt} câu sai</button>` : ''}
+                <button type="button" onclick="resetTypingListSession(true, false)" class="pill-btn px-3 py-1.5 text-xs font-extrabold bg-white border border-[#445E27]/20 hover:bg-[#EEF1DC]">Xáo trộn lượt mới</button>
+                <button type="button" onclick="resetTypingListSession(false, false)" class="pill-btn px-3 py-1.5 text-xs font-extrabold bg-white border border-[#445E27]/20 hover:bg-[#EEF1DC]">Làm lại từ đầu</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-[#445E27]/20">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[#445E27] text-white text-[11px] uppercase tracking-wider">
+                    <th class="py-2.5 px-3 w-10 text-center">#</th>
+                    <th class="py-2.5 px-3">Từ vựng / Kanji</th>
+                    <th class="py-2.5 px-3 min-w-[180px]">Nhập Hiragana / Kanji / Romaji</th>
+                    <th class="py-2.5 px-3 w-28 text-center">Kết quả</th>
+                    <th class="py-2.5 px-3">Chi tiết (Chỉ hiện sau khi chấm)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#445E27]/12 bg-white/95">
+                  ${tStore.items.map((it, idx) => {
+                    const head = it.kanji || it.jp || it.pattern || '';
+                    const res = tStore.results[idx];
+                    const val = tStore.inputs[idx] || '';
+                    const locked = !!res || tStore.submitted;
+                    const rowCls = res ? (res.ok ? 'bg-emerald-50/60' : 'bg-rose-50/60') : '';
+                    return `
+                      <tr class="${rowCls}">
+                        <td class="py-2.5 px-3 text-center font-bold text-[#525E48]">${idx + 1}</td>
+                        <td class="py-2.5 px-3 font-black jp-font text-base sm:text-lg text-[#1F261A] whitespace-nowrap">${escapeHtml(head)}</td>
+                        <td class="py-2.5 px-3">
+                          <div class="flex items-center gap-1.5">
+                            <input id="typing-inp-${idx}" type="text" value="${escapeHtml(val)}" ${locked ? 'disabled' : ''} oninput="onTypingCellInput(${idx}, this.value)" onkeydown="onTypingCellKeydown(event, ${idx})" placeholder="Gõ hiragana / kanji / romaji..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="w-full min-w-[130px] px-3 py-1.5 rounded-xl border ${res ? (res.ok ? 'border-emerald-500 bg-emerald-50 font-extrabold text-emerald-900' : 'border-rose-500 bg-rose-50 font-extrabold text-rose-900') : 'border-[#445E27]/25 bg-white'} text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#445E27]/35" />
+                            ${tStore.mode === 'instant' && !locked ? `<button type="button" onclick="checkSingleTypingRow(${idx})" class="pill-btn px-2.5 py-1.5 text-[11px] font-extrabold forest-pill-btn shrink-0">Check</button>` : ''}
+                          </div>
+                        </td>
+                        <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                          ${res ? (res.ok
+                            ? '<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black">✓ ĐÚNG</span>'
+                            : '<span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-black">✕ SAI</span>')
+                            : '<span class="text-[11px] font-bold text-[#525E48]">Chưa chấm</span>'}
+                        </td>
+                        <td class="py-2.5 px-3 text-xs">
+                          ${res ? `
+                            <div class="flex items-start justify-between gap-2">
+                              <div class="space-y-0.5 min-w-0">
+                                <div class="font-extrabold jp-font text-[#354B1D]">${escapeHtml(res.expected)}${it.hv ? ` <span class="text-[#445E27]">• ${escapeHtml(it.hv)}</span>` : ''}</div>
+                                <div class="font-bold text-[#1F261A]">${escapeHtml(it.meaning || '')}</div>
+                              </div>
+                              <button type="button" onclick="speakJapanese(${jsSingleQuote(head)})" class="w-7 h-7 rounded-full bg-[#EEF1DC] border border-[#445E27]/20 flex items-center justify-center shrink-0" title="Phát âm">🔊</button>
+                            </div>
+                          ` : '<span class="text-[11px] italic text-[#525E48]/70">Đang ẩn — nhập &amp; chấm để mở chi tiết</span>'}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            ${tStore.mode === 'exam' && !tStore.submitted ? `
+              <div class="flex justify-end pt-1">
+                <button type="button" onclick="submitFullTypingExam()" class="pill-btn px-6 py-2.5 text-sm font-black forest-pill-btn shadow-md">Nộp bài &amp; Chữa chi tiết (${total} câu)</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
       };
     })();
   </script>

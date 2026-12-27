@@ -1,0 +1,23 @@
+{
+  "name": "JLPT N5 • Lâm Đặng",
+  "short_name": "JLPT N5",
+  "description": "Hệ thống tự học & luyện thi JLPT N5 — Lâm Đặng",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EDF0DF",
+  "theme_color": "#2F4F24",
+  "icons": [
+    {
+      "src": "./data/brand/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./data/brand/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
