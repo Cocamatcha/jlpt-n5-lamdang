@@ -2367,6 +2367,56 @@
     body:not(.dark-mode) #mobile-bottom-nav .mob-nav-btn { color: #354B1D !important; }
     body:not(.dark-mode) #mobile-bottom-nav .mob-nav-btn.active { background: #445E27 !important; color: #F9FAF2 !important; }
 
+  
+    /* ==================== LIGHT-MODE SYNCED SIDEBAR & MOBILE BAR (HIGH SPECIFICITY) ==================== */
+    body:not(.dark-mode) #left-sidebar.v35-rail {
+      background: linear-gradient(180deg, rgba(249, 250, 242, 0.98) 0%, rgba(238, 241, 220, 0.96) 100%) !important;
+      border-color: rgba(68, 94, 39, 0.18) !important;
+      box-shadow: 0 14px 36px -14px rgba(43, 59, 30, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.85) inset !important;
+      color: #1F261A !important;
+    }
+    body:not(.dark-mode) #left-sidebar.v35-rail::after { background: none !important; }
+    body:not(.dark-mode) #left-sidebar.v35-rail .text-\[\#F9FAF2\],
+    body:not(.dark-mode) #left-sidebar.v35-rail .text-white { color: #1F261A !important; }
+    body:not(.dark-mode) #left-sidebar.v35-rail .text-\[\#CBE3AE\],
+    body:not(.dark-mode) #left-sidebar.v35-rail .text-\[\#EEF1DC\],
+    body:not(.dark-mode) #left-sidebar.v35-rail .text-\[\#DCE6CC\] { color: #445E27 !important; }
+    body:not(.dark-mode) #left-sidebar.v35-rail .nav-item,
+    body:not(.dark-mode) #left-sidebar.v35-rail .rail-nav-btn,
+    body:not(.dark-mode) #left-sidebar.v35-rail .rail-util-btn {
+      color: #2B3B1E !important;
+      background: rgba(68, 94, 39, 0.05) !important;
+      border-color: rgba(68, 94, 39, 0.14) !important;
+    }
+    body:not(.dark-mode) #left-sidebar.v35-rail .nav-item:hover,
+    body:not(.dark-mode) #left-sidebar.v35-rail .rail-nav-btn:hover,
+    body:not(.dark-mode) #left-sidebar.v35-rail .rail-util-btn:hover {
+      background: rgba(68, 94, 39, 0.12) !important;
+      color: #1F261A !important;
+    }
+    body:not(.dark-mode) #left-sidebar.v35-rail .nav-item.v35-nav-active,
+    body:not(.dark-mode) #left-sidebar.v35-rail .rail-nav-btn.active {
+      background: #445E27 !important;
+      color: #F9FAF2 !important;
+      border-color: #354B1D !important;
+      box-shadow: 0 6px 16px -4px rgba(68, 94, 39, 0.32) !important;
+    }
+    body:not(.dark-mode) #left-sidebar.v35-rail .nav-item.v35-nav-active svg,
+    body:not(.dark-mode) #left-sidebar.v35-rail .rail-nav-btn.active svg { color: #F9FAF2 !important; }
+    body:not(.dark-mode) #left-sidebar.v35-rail .rail-divider,
+    body:not(.dark-mode) #left-sidebar.v35-rail .bg-white\/15 { background-color: rgba(68, 94, 39, 0.15) !important; }
+    body:not(.dark-mode) #left-sidebar.v35-rail .bg-white\/10 { background-color: rgba(68, 94, 39, 0.08) !important; }
+    body:not(.dark-mode) #left-sidebar.v35-rail .border-white\/10,
+    body:not(.dark-mode) #left-sidebar.v35-rail .border-white\/15,
+    body:not(.dark-mode) #left-sidebar.v35-rail .border-white\/20 { border-color: rgba(68, 94, 39, 0.18) !important; }
+    body:not(.dark-mode) #mobile-bottom-nav {
+      background: rgba(249, 250, 242, 0.96) !important;
+      border-color: rgba(68, 94, 39, 0.2) !important;
+      box-shadow: 0 10px 28px rgba(43, 59, 30, 0.14) !important;
+    }
+    body:not(.dark-mode) #mobile-bottom-nav .mob-nav-btn { color: #354B1D !important; }
+    body:not(.dark-mode) #mobile-bottom-nav .mob-nav-btn.active { background: #445E27 !important; color: #F9FAF2 !important; }
+
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
@@ -12643,6 +12693,8 @@
       uiState.quizSession = null;
       document.getElementById('global-runner-panel')?.classList.add('hidden');
       updateGlobalModeBarUI();
+      if (typeof refreshSrsSidebarWidget === 'function') refreshSrsSidebarWidget();
+      if (uiState.route === 'home') renderCurrentRoute(false);
     }
 
     function renderGlobalRunner() {
@@ -19516,6 +19568,10 @@
         showToast('Vui lòng nhập tên học viên của bạn.', 'error');
         return;
       }
+      if (rawName && window.LamDangAuthGuard && typeof window.LamDangAuthGuard.claimUniqueMemberName === 'function') {
+        const claimRes = await window.LamDangAuthGuard.claimUniqueMemberName(rawName, false);
+        if (claimRes && !claimRes.ok && claimRes.reason === 'duplicate') return;
+      }
 
       let unlockedNow = false;
       if (rawAdminPin) {
@@ -20669,9 +20725,7 @@
         if (!it?.id) return false;
         const rec = store.srs?.[it.id];
         if (!rec) return false;
-        const isDue = !rec.dueDate || String(rec.dueDate) <= today;
-        const isLearning = !((rec.reps || 0) >= 2 && (rec.intervalDays || 0) >= 3);
-        return isDue || isLearning;
+        return !rec.dueDate || String(rec.dueDate) <= today;
       });
     }
 
@@ -25821,6 +25875,13 @@
         const local = loadLocalGroupSyncStore();
         list = Object.values(local?.members || {});
       }
+      const myNameLive = typeof getMemberName === 'function' ? String(getMemberName() || '').trim() : '';
+      if (myNameLive && typeof getCurrentUserSrsSummary === 'function') {
+        const liveSum = getCurrentUserSrsSummary();
+        const myKey = myNameLive.toLowerCase();
+        const idx = list.findIndex((m) => m && String(m.name || '').trim().toLowerCase() === myKey);
+        if (idx >= 0) { list[idx] = { ...list[idx], mastered: liveSum.mastered, learning: liveSum.learning, totalAnswered: Math.max(Number(list[idx].totalAnswered || 0), liveSum.totalAnswered), accuracyPct: liveSum.totalAnswered > 0 ? liveSum.accuracyPct : (list[idx].accuracyPct || 0) }; }
+      }
       return list
         .filter((m) => m && m.name && !HOME_HOF_EXCLUDED_NAMES.has(String(m.name).trim().toLowerCase()))
         .sort((a, b) =>
@@ -28662,6 +28723,6 @@
   }
 })();
 </script>
-  <script src="./data/auth_guard.js?v=4"></script>
+  <script src="./data/auth_guard.js?v=5"></script>
 </body>
 </html>

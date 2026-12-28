@@ -346,11 +346,70 @@
     }, { onConflict: 'user_id,course_id' });
 
     const legacyName = (typeof getMemberName === 'function' && getMemberName()) ? getMemberName() : '';
-    if (legacyName && (forceLegacyLink || !state.profile?.legacy_name)) {
-      await state.sb.from('profiles').update({ legacy_name: legacyName, updated_at: new Date().toISOString() }).eq('id', uid);
-      if (state.profile) state.profile.legacy_name = legacyName;
+    if (legacyName && !state.profile?.legacy_name) {
+      await claimUniqueMemberName(legacyName, true);
     }
     try { localStorage.setItem(LEGACY_LINKED_KEY, uid); } catch (_) {}
+  }
+
+  async function claimUniqueMemberName(rawName, silent = false) {
+    const clean = String(rawName || '').trim();
+    if (!clean) return { ok: false, reason: 'empty' };
+    const cleanLower = clean.toLowerCase();
+
+    if (state.sb && state.user) {
+      if (state.profile?.legacy_name && String(state.profile.legacy_name).trim().toLowerCase() === cleanLower) {
+        return { ok: true, legacy_name: clean };
+      }
+      try {
+        const { data, error } = await state.sb.rpc('claim_unique_legacy_name', { p_name: clean });
+        if (!error && data) {
+          if (data.ok) {
+            if (state.profile) state.profile.legacy_name = clean;
+            return { ok: true, legacy_name: clean };
+          }
+          if (data.reason === 'duplicate') {
+            if (!silent && typeof showToast === 'function') {
+              showToast(`⛔ Tên "${clean}" đã được tài khoản Gmail khác sử dụng! Vui lòng đặt tên khác.`, 'error');
+            }
+            return { ok: false, reason: 'duplicate' };
+          }
+        }
+      } catch (_) {}
+    }
+
+    const knownMembers = [];
+    try {
+      if (typeof getCachedHomeLeaderboard === 'function') {
+        (getCachedHomeLeaderboard() || []).forEach((m) => { if (m && m.name) knownMembers.push(String(m.name).trim().toLowerCase()); });
+      }
+    } catch (_) {}
+    const currentOwned = String(state.profile?.legacy_name || '').trim().toLowerCase();
+    const isAdminOwn = isAdmin() && cleanLower === 'lâm đặng';
+    if (!isAdminOwn && currentOwned !== cleanLower && knownMembers.includes(cleanLower)) {
+      if (!silent && typeof showToast === 'function') {
+        showToast(`⛔ Tên "${clean}" đã có học viên khác đăng ký trên hệ thống! Vui lòng chọn tên khác.`, 'error');
+      }
+      return { ok: false, reason: 'duplicate' };
+    }
+
+    if (state.sb && state.user) {
+      const { error: updErr } = await state.sb
+        .from('profiles')
+        .update({ legacy_name: clean, updated_at: new Date().toISOString() })
+        .eq('id', state.user.id);
+      if (updErr) {
+        if (/duplicate|unique/i.test(updErr.message || '')) {
+          if (!silent && typeof showToast === 'function') {
+            showToast(`⛔ Tên "${clean}" đã được tài khoản Gmail khác đăng ký!`, 'error');
+          }
+          return { ok: false, reason: 'duplicate' };
+        }
+      } else if (state.profile) {
+        state.profile.legacy_name = clean;
+      }
+    }
+    return { ok: true, legacy_name: clean };
   }
 
   // ---------- 5. AUTH & LEGACY LINKING MODAL UI ----------
@@ -615,9 +674,38 @@
   async function handleSession(session) {
     state.user = session?.user || null;
     state.profile = null;
+    const LAST_UID_KEY = 'lamdang_last_gmail_uid_v1';
     if (state.user) {
+      const prevUid = (() => { try { return localStorage.getItem(LAST_UID_KEY) || ''; } catch (_) { return ''; } })();
+      const isSwitchedAccount = Boolean(prevUid && prevUid !== state.user.id);
+      try { localStorage.setItem(LAST_UID_KEY, state.user.id); } catch (_) {}
+
       const { data: prof } = await state.sb.from('profiles').select('*').eq('id', state.user.id).maybeSingle();
       state.profile = prof || null;
+
+      if (isSwitchedAccount) {
+        try {
+          if (typeof MEMBER_NAME_KEY !== 'undefined') localStorage.removeItem(MEMBER_NAME_KEY);
+          if (typeof MEMBER_PIN_KEY !== 'undefined') localStorage.removeItem(MEMBER_PIN_KEY);
+          localStorage.removeItem('jlpt_n2_member_name_v1');
+          localStorage.removeItem('jlpt_n2_member_pin_v1');
+        } catch (_) {}
+      }
+      if (state.profile && state.profile.legacy_name) {
+        try {
+          if (typeof MEMBER_NAME_KEY !== 'undefined') localStorage.setItem(MEMBER_NAME_KEY, state.profile.legacy_name);
+          localStorage.setItem('jlpt_n2_member_name_v1', state.profile.legacy_name);
+        } catch (_) {}
+      } else if (state.profile && !state.profile.legacy_name) {
+        const curLocalName = (typeof getMemberName === 'function' ? String(getMemberName() || '').trim() : '');
+        if (curLocalName && !isAdmin() && curLocalName.toLowerCase() === 'lâm đặng') {
+          try {
+            if (typeof MEMBER_NAME_KEY !== 'undefined') localStorage.removeItem(MEMBER_NAME_KEY);
+            localStorage.removeItem('jlpt_n2_member_name_v1');
+          } catch (_) {}
+        }
+      }
+      if (typeof updateMemberAndAdminUI === 'function') updateMemberAndAdminUI();
       const devRes = await state.sb.rpc('register_device_session', { p_device_id: getDeviceId(), p_device_label: getDeviceLabel() });
       if (devRes?.data && devRes.data.ok === false && devRes.data.reason === 'banned') {
         alert('⛔ Tài khoản của bạn đã bị khóa bởi Quản trị viên.');
@@ -722,6 +810,7 @@
     openAuth: () => openAuthModal('manual'),
     openAdmin: () => openAdminModal(),
     canBypassBattlePass,
+    claimUniqueMemberName,
     renderIntoMemberModal,
     saveMemberRole,
     async signInWithGoogle() {
@@ -732,7 +821,15 @@
       });
     },
     async signOut() {
+      try {
+        localStorage.removeItem('lamdang_last_gmail_uid_v1');
+        if (typeof MEMBER_NAME_KEY !== 'undefined') localStorage.removeItem(MEMBER_NAME_KEY);
+        if (typeof MEMBER_PIN_KEY !== 'undefined') localStorage.removeItem(MEMBER_PIN_KEY);
+        localStorage.removeItem('jlpt_n2_member_name_v1');
+        localStorage.removeItem('jlpt_n2_member_pin_v1');
+      } catch (_) {}
       if (state.sb) await state.sb.auth.signOut();
+      if (typeof updateMemberAndAdminUI === 'function') updateMemberAndAdminUI();
       document.getElementById('ld-auth-modal')?.remove();
     },
     async syncNow() {
