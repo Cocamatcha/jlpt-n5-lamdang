@@ -8,15 +8,16 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="JLPT N5" />
-  <meta name="description" content="Hệ thống tự học & luyện thi JLPT N5 toàn diện: Chữ Hán, Từ vựng, Ngữ pháp, SRS SM-2, Bài tập hàng ngày & 717 câu Sách luyện đề." />
+  <meta name="description" content="Hệ thống tự học & luyện thi JLPT N5 toàn diện: Chữ Hán, Từ vựng, Ngữ pháp, FSRS-6, Bài tập hàng ngày & 717 câu Sách luyện đề." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="JLPT N5 • Lâm Đặng — Hệ thống Tự học & Luyện thi Toàn diện" />
-  <meta property="og:description" content="Ôn thi JLPT N5 mỗi ngày cùng nhóm lớp: 31 bài nền tảng, 420 câu bẫy, 220 Kanji N3, Drill & Drill + Gokaku Dekiru (717 câu), SRS SM-2 & đồng bộ tiến độ." />
+  <meta property="og:description" content="Ôn thi JLPT N5 mỗi ngày cùng nhóm lớp: 31 bài nền tảng, 420 câu bẫy, 220 Kanji N3, Drill & Drill + Gokaku Dekiru (717 câu), FSRS-6 & đồng bộ tiến độ." />
   <meta property="og:image" content="./data/brand/app-icon-512.png" />
   <link rel="icon" type="image/png" sizes="64x64" href="./data/brand/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./data/brand/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./data/brand/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
+  <script src="./data/fsrs6.js?v=1"></script>
   <title>JLPT N5 • Lâm Đặng — Hệ thống Tự học & Luyện thi Sơ cấp</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -2318,6 +2319,54 @@
       visibility: hidden !important;
     }
 
+  
+    body.tet-mode #topbar-tet-btn { background: linear-gradient(135deg, #FFF1F2 0%, #FEF3C7 100%); border-color: rgba(225, 29, 72, 0.42); color: #9F1239; }
+    body.dark-mode.tet-mode #topbar-tet-btn { background: linear-gradient(135deg, rgba(159, 18, 57, 0.48) 0%, rgba(146, 64, 14, 0.42) 100%) !important; border-color: rgba(251, 191, 36, 0.5) !important; color: #FDE68A !important; }
+  
+    /* ==================== LIGHT-MODE SYNCED SIDEBAR & MOBILE BOTTOM BAR ==================== */
+    body:not(.dark-mode) .v35-rail {
+      background: linear-gradient(180deg, rgba(249, 250, 242, 0.98) 0%, rgba(238, 241, 220, 0.96) 100%) !important;
+      border-right: 1px solid rgba(68, 94, 39, 0.16) !important;
+      box-shadow: 4px 0 24px rgba(43, 59, 30, 0.06) !important;
+      color: #1F261A !important;
+    }
+    body:not(.dark-mode) .v35-rail .text-\[\#F9FAF2\],
+    body:not(.dark-mode) .v35-rail .text-white { color: #1F261A !important; }
+    body:not(.dark-mode) .v35-rail .text-\[\#CBE3AE\],
+    body:not(.dark-mode) .v35-rail .text-\[\#EEF1DC\],
+    body:not(.dark-mode) .v35-rail .text-\[\#DCE6CC\] { color: #445E27 !important; }
+    body:not(.dark-mode) .v35-rail .rail-nav-btn,
+    body:not(.dark-mode) .v35-rail .rail-util-btn {
+      color: #2B3B1E !important;
+      background: rgba(68, 94, 39, 0.05) !important;
+      border-color: rgba(68, 94, 39, 0.14) !important;
+    }
+    body:not(.dark-mode) .v35-rail .rail-nav-btn:hover,
+    body:not(.dark-mode) .v35-rail .rail-util-btn:hover {
+      background: rgba(68, 94, 39, 0.12) !important;
+      color: #1F261A !important;
+    }
+    body:not(.dark-mode) .v35-rail .rail-nav-btn.active {
+      background: #445E27 !important;
+      color: #F9FAF2 !important;
+      border-color: #354B1D !important;
+      box-shadow: 0 4px 12px rgba(68, 94, 39, 0.22) !important;
+    }
+    body:not(.dark-mode) .v35-rail .rail-nav-btn.active svg { color: #F9FAF2 !important; }
+    body:not(.dark-mode) .v35-rail .rail-divider,
+    body:not(.dark-mode) .v35-rail .bg-white\/15 { background-color: rgba(68, 94, 39, 0.14) !important; }
+    body:not(.dark-mode) .v35-rail .bg-white\/10 { background-color: rgba(68, 94, 39, 0.08) !important; }
+    body:not(.dark-mode) .v35-rail .border-white\/10,
+    body:not(.dark-mode) .v35-rail .border-white\/15,
+    body:not(.dark-mode) .v35-rail .border-white\/20 { border-color: rgba(68, 94, 39, 0.16) !important; }
+    body:not(.dark-mode) #mobile-bottom-nav {
+      background: rgba(249, 250, 242, 0.96) !important;
+      border-color: rgba(68, 94, 39, 0.18) !important;
+      box-shadow: 0 10px 28px rgba(43, 59, 30, 0.12) !important;
+    }
+    body:not(.dark-mode) #mobile-bottom-nav .mob-nav-btn { color: #354B1D !important; }
+    body:not(.dark-mode) #mobile-bottom-nav .mob-nav-btn.active { background: #445E27 !important; color: #F9FAF2 !important; }
+
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
@@ -2423,10 +2472,10 @@
         <div class="rail-divider h-px bg-white/15 my-0.5"></div>
 
         <!-- SRS Progress -->
-        <button type="button" onclick="openSrsQuickSession()" data-tip="Tiến độ SRS SM-2 & Radar" class="rail-util-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-xs font-extrabold transition text-left">
+        <button type="button" onclick="openSrsQuickSession()" data-tip="Tiến độ FSRS-6 & Radar" class="rail-util-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-xs font-extrabold transition text-left">
           <span class="flex items-center gap-2.5 min-w-0">
             <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-            <span class="rail-label truncate">Tiến độ SRS SM-2</span>
+            <span class="rail-label truncate">Tiến độ FSRS-6</span>
           </span>
           <span class="rail-label text-[10px] text-[#CBE3AE] shrink-0">→</span>
         </button>
@@ -2435,7 +2484,7 @@
           <div id="srs-overview-summary" class="text-[11px] font-semibold text-[#EEF1DC] leading-snug">
             Đã thuộc: 0/4134 (0%) • Đang ôn: 0
           </div>
-          <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden" role="progressbar" aria-label="Tiến độ SRS SM-2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden" role="progressbar" aria-label="Tiến độ FSRS-6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div id="srs-progress-bar-fill" class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: 0%;"></div>
           </div>
         </div>
@@ -2633,10 +2682,7 @@
               </span>
               <span id="topbar-member-label" class="truncate">Nhập tên học viên</span>
             </button>
-            <button id="topbar-xmas-btn" type="button" onclick="toggleXmasMode()" class="pill-btn px-2.5 py-1.5 text-xs font-extrabold bg-white/90 hover:bg-white text-[#1F261A] border border-[#445E27]/20 flex items-center gap-1" title="Bật / Tắt không khí Giáng Sinh">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
-              <span class="hidden xl:inline">Noel</span>
-            </button>
+            <button id="topbar-tet-btn" type="button" onclick="toggleTetMode()" class="pill-btn px-2.5 py-1.5 text-xs font-extrabold bg-white/90 hover:bg-white text-[#1F261A] border border-[#445E27]/20 flex items-center gap-1" title="Bật / Tắt giao diện Tết (Hoa đào, Hoa mai &amp; Pháo hoa)"><span aria-hidden="true">🌸</span><span class="hidden xl:inline">Tết</span></button>
             <button id="topbar-theme-btn" type="button" onclick="toggleDarkMode()" class="pill-btn px-3 py-1.5 text-xs font-extrabold bg-white/90 hover:bg-white text-[#1F261A] border border-[#445E27]/20 flex items-center gap-1.5" title="Chuyển đổi giao diện Sáng / Ban đêm dịu mắt">
               <span id="topbar-theme-icon" class="inline-flex items-center text-[#445E27]" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -2885,6 +2931,7 @@
             </div>
             <input id="set-show-furigana" type="checkbox" class="w-4 h-4 accent-[#445E27]" />
           </label>
+          <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#1F261A] cursor-pointer pt-1 border-t border-[#445E27]/12 sm:col-span-2"><div><div>❄️ Giao diện Giáng Sinh (Noel tuyết rơi)</div><div class="text-[11px] text-[#525E48]">Bật lại hiệu ứng tuyết rơi Noel thủ công</div></div><input id="set-xmas-mode" type="checkbox" onchange="if(typeof applyXmasMode==='function'){ if(this.checked && typeof applyTetMode==='function') applyTetMode(false); try{ if(this.checked) localStorage.setItem('lamdang_xmas_2026_on','1'); else localStorage.removeItem('lamdang_xmas_2026_on'); }catch(_){} applyXmasMode(this.checked); }" class="w-4 h-4 accent-[#445E27]" /></label>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -2896,6 +2943,7 @@
             <label for="set-exam-date" class="block text-xs font-extrabold text-[#1F261A]">8. Ngày thi JLPT N5 mục tiêu</label>
             <input id="set-exam-date" type="date" class="w-full px-3 py-2 rounded-xl bg-white border border-[#445E27]/25 font-bold text-xs sm:text-sm" />
           </div>
+          <div class="space-y-1 sm:col-span-2"><label for="set-fsrs-retention" class="block text-xs font-extrabold text-[#1F261A]">9. Mục tiêu ghi nhớ FSRS-6 (Desired Retention)</label><select id="set-fsrs-retention" class="w-full px-3 py-2 rounded-xl bg-white border border-[#445E27]/25 font-bold text-xs sm:text-sm"><option value="0.85">85% — Nhẹ nhàng</option><option value="0.90">90% — Chuẩn FSRS-6 (Khuyên dùng)</option><option value="0.93">93% — Ôn kỹ trước thi</option><option value="0.95">95% — Nước rút sát kỳ thi</option></select></div>
         </div>
       </div>
 
@@ -2973,7 +3021,7 @@
       <div class="flex items-center justify-between pb-3 border-b border-[#445E27]/15">
         <h2 class="text-lg sm:text-xl font-extrabold text-[#1F261A] flex items-center gap-2">
           <span>📊</span>
-          <span>Thống Kê Tiến Độ Học Tập Cá Nhân (SRS SM-2)</span>
+          <span>Thống Kê Tiến Độ Học Tập Cá Nhân (FSRS-6)</span>
         </h2>
         <button onclick="closeModal('modal-srs-stats')" class="pill-btn px-3 py-1.5 text-xs font-bold bg-white hover:bg-[#EEF1DC] text-[#1F261A] border border-[#445E27]/20" aria-label="Đóng thống kê">✕ Đóng</button>
       </div>
@@ -3021,7 +3069,8 @@
       <div class="space-y-3 text-xs sm:text-sm">
         <div class="space-y-1">
           <label for="member-name-input" class="block text-xs font-extrabold text-[#1F261A]">Tên học viên của bạn</label>
-          <input id="member-name-input" type="text" maxlength="40" onkeydown="if(event.key==='Enter'){event.preventDefault();saveMemberIdentity();}" placeholder="VD: Minh Anh, Quốc Bảo, Thảo Nhi..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#445E27]/25 font-bold text-sm focus:outline-none" />
+          <div id="member-gmail-auth-box" class="hidden p-3 rounded-2xl bg-[#EEF1DC]/80 border border-[#445E27]/20 mb-3"></div>
+        <input id="member-name-input" type="text" maxlength="40" onkeydown="if(event.key==='Enter'){event.preventDefault();saveMemberIdentity();}" placeholder="VD: Minh Anh, Quốc Bảo, Thảo Nhi..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#445E27]/25 font-bold text-sm focus:outline-none" />
         </div>
 
         <div class="space-y-1">
@@ -3237,7 +3286,7 @@
             <p class="text-[#525E48]">Mặt trước chỉ hiện tiếng Nhật, lật mặt sau xem Hán Việt &amp; ví dụ. Hỗ trợ <b>Nghe mù</b> (ẩn chữ đoán âm) và <b>Tự động phát</b> thụ động rảnh tay.</p>
           </div>
           <div class="p-3 rounded-xl bg-white/90 border border-[#445E27]/15 space-y-1">
-            <div class="font-extrabold text-[#354B1D]">🧠 SRS SM-2 &amp; Đề Mini 10 phút</div>
+            <div class="font-extrabold text-[#354B1D]">🧠 FSRS-6 &amp; Đề Mini 10 phút</div>
             <p class="text-[#525E48]">Chấm 4 mức (<b>Quên / Khó / Nhớ / Rất dễ</b>) để app tự trừ dần bài đã thuộc và chỉ nhắc lại câu sắp quên. Câu làm sai tự gom vào <b>Sổ tay câu sai</b>.</p>
           </div>
           <div class="p-3 rounded-xl bg-white/90 border border-[#445E27]/15 space-y-1">
@@ -11344,9 +11393,102 @@
         </div>
       `;
     }
+    function isSrsItemMasteredActive(itemId) {
+      if (!itemId) return false;
+      const rec = store.srs?.[itemId];
+      if (!rec) return false;
+      const today = getTodayStr();
+      const mastered = (rec.reps || 0) >= 2 && (rec.intervalDays || 0) >= 3;
+      if (!mastered) return false;
+      // Nếu đã đến hạn ôn lại FSRS-6 (dueDate <= today) thì kéo ra ôn lại ngắt quãng
+      if (rec.dueDate && rec.dueDate <= today && rec.lastReviewed !== today) return false;
+      return true;
+    }
+
+    function getFsrsDesiredRetention() {
+      const r = Number(store.settings?.fsrsRetention);
+      return (!isNaN(r) && r >= 0.75 && r <= 0.97) ? r : 0.90;
+    }
+
+    function recordSrsQuizOutcome(itemId, isCorrect) {
+      if (!itemId) return;
+      if (!store.srs || typeof store.srs !== 'object') store.srs = {};
+      const today = getTodayStr();
+      if (isCorrect) {
+        if (window._inlineQuizWrongIds) window._inlineQuizWrongIds.delete(itemId);
+      } else {
+        if (window._inlineQuizWrongIds) window._inlineQuizWrongIds.add(itemId);
+      }
+      if (window.FSRS6 && typeof window.FSRS6.reviewCard === 'function') {
+        store.srs[itemId] = window.FSRS6.reviewCard(store.srs[itemId], isCorrect ? 3 : 1, {
+          desiredRetention: getFsrsDesiredRetention(),
+          todayStr: today,
+          isQuizOutcome: true
+        });
+      } else {
+        const prev = store.srs[itemId] || { reps: 0, intervalDays: 0, ease: 2.5, lapses: 0 };
+        store.srs[itemId] = isCorrect
+          ? { reps: Math.max(2, (prev.reps || 0) + 1), intervalDays: Math.max(4, Math.round((prev.intervalDays || 2) * 2)), ease: 2.5, lapses: prev.lapses || 0, dueDate: getDateOffsetStr(4), lastReviewed: today }
+          : { reps: 0, intervalDays: 1, ease: 1.8, lapses: (prev.lapses || 0) + 1, dueDate: today, lastReviewed: today };
+      }
+      saveStore();
+      if (typeof refreshSrsSidebarWidget === 'function') refreshSrsSidebarWidget();
+    }
+
+    function selectSmartSrsQuizItems(items, limit = 15, allowAll = false) {
+      const today = getTodayStr();
+      const wrongPool = [];
+      const duePool = [];
+      const newPool = [];
+      let masteredCount = 0;
+
+      (items || []).forEach((it) => {
+        const id = it?.id;
+        const rec = id ? store.srs?.[id] : null;
+        if (isSrsItemMasteredActive(id)) {
+          masteredCount++;
+          return;
+        }
+        const isSessionWrong = !!(id && window._inlineQuizWrongIds && window._inlineQuizWrongIds.has(id));
+        const lapses = Number(rec?.lapses) || 0;
+        if (isSessionWrong || (lapses > 0 && (rec?.reps || 0) < 2)) {
+          wrongPool.push({ it, weight: lapses + (isSessionWrong ? 10 : 0) });
+        } else if (rec) {
+          // Đang ôn hoặc đến hạn lặp lại ngắt quãng FSRS-6
+          const isDue = !rec.dueDate || rec.dueDate <= today;
+          duePool.push({ it, isDue });
+        } else {
+          newPool.push(it);
+        }
+      });
+
+      wrongPool.sort((a, b) => (b.weight - a.weight) || (Math.random() - 0.5));
+      const orderedWrong = wrongPool.map((x) => x.it);
+      const orderedDue = [
+        ...duePool.filter((x) => x.isDue).map((x) => x.it).sort(() => Math.random() - 0.5),
+        ...duePool.filter((x) => !x.isDue).map((x) => x.it).sort(() => Math.random() - 0.5)
+      ];
+      const orderedNew = [...newPool].sort(() => Math.random() - 0.5);
+      const remainingCount = orderedWrong.length + orderedDue.length + orderedNew.length;
+
+      let sample = [];
+      if (allowAll) {
+        sample = [...items].sort(() => Math.random() - 0.5).slice(0, Math.min(limit, items.length));
+      } else {
+        sample = [...orderedWrong, ...orderedDue, ...orderedNew].slice(0, Math.min(limit, remainingCount));
+      }
+      return { sample, masteredCount, remainingCount, wrongCount: orderedWrong.length, dueCount: orderedDue.length, newCount: orderedNew.length };
+    }
+
+
     function renderUniversalInlineQuizDeck(items, titleLabel, refreshFnName, quizType = 'meaning', contextKey = '') {
       if (!items || items.length === 0) return renderEmptyState('Chưa có dữ liệu trắc nghiệm cho nhóm này.');
-      const sample = [...items].sort(() => Math.random() - 0.5).slice(0, Math.min(15, items.length));
+      const deckKey = `${contextKey}_${titleLabel}_${quizType}`;
+      const allowAll = window._inlineQuizAllowMasteredKey === deckKey;
+      const { sample, masteredCount, remainingCount, wrongCount, dueCount } = selectSmartSrsQuizItems(items, 15, allowAll);
+      if (!allowAll && remainingCount === 0) {
+        return `<div class="bento-card p-6 sm:p-8 text-center space-y-3 border-2 border-emerald-400/50 bg-emerald-50/40"><div class="text-xl sm:text-2xl font-black text-emerald-800">Hoàn thành 100% (${items.length}/${items.length} mục đã thuộc)!</div><p class="text-xs sm:text-sm text-[#525E48]">Tất cả các mục trong <b>${escapeHtml(titleLabel)}</b> đều đã thuộc vững theo FSRS-6 và tự động loại khỏi bài test cho đến kỳ ôn tiếp theo.</p><div class="pt-1"><button type="button" onclick="window._inlineQuizAllowMasteredKey=${jsSingleQuote(deckKey)}; ${refreshFnName}();" class="pill-btn px-4 py-2 text-xs font-extrabold forest-pill-btn">Ôn lại ngẫu nhiên toàn bộ (${items.length} mục)</button></div></div>`;
+      }
       const questions = sample.map((it) => itemToQuestion(it, items, quizType));
       const modeNames = {
         meaning: 'Trắc nghiệm: chọn nghĩa',
@@ -11361,7 +11503,7 @@
               <div class="text-xs sm:text-sm font-extrabold text-[#1F261A]">
                 🎯 ${modeNames[quizType] || 'Trắc nghiệm'}: <span class="text-[#445E27]">${escapeHtml(titleLabel)}</span> (${questions.length} câu)
               </div>
-              <div class="text-[11px] text-[#525E48]">Trả lời đúng sẽ tự động chuyển mục sang trạng thái <b>✓ Đã thuộc</b> và ghi vào lịch sử thống kê.</div>
+              <div class="text-[11px] text-[#525E48]">${allowAll ? `Đang ôn tổng hợp toàn bộ (${items.length} mục) • Đã thuộc: <b>${masteredCount}/${items.length}</b>.` : `Đã loại trừ <b>${masteredCount} câu đã thuộc</b> • Còn <b>${remainingCount} câu cần ôn</b>${wrongCount ? ` • Ưu tiên <b class="text-rose-700">${wrongCount} câu sai</b>` : ``}${dueCount ? ` • <b class="text-amber-800">${dueCount} câu FSRS-6</b>` : ``}.`}</div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               ${contextKey ? `
@@ -11419,14 +11561,7 @@
       } catch (e) {
         qObj = null;
       }
-      if (qObj?.id) {
-        if (isCorrect) {
-          store.srs[qObj.id] = { reps: 3, intervalDays: 7, ease: 2.6, dueDate: getTodayStr(), lastReviewed: getTodayStr() };
-          saveStore();
-        } else {
-          markItemLearning(qObj.id);
-        }
-      }
+      if (qObj?.id) { recordSrsQuizOutcome(qObj.id, isCorrect); }
       if (!isCorrect && qObj && typeof recordMistake === 'function') {
         recordMistake(qObj, sourceTitle, 'sec12');
       }
@@ -12141,23 +12276,21 @@
 
     function updateSrsItem(itemId, quality) {
       if (!itemId) return;
-      const prev = store.srs[itemId] || { reps: 0, intervalDays: 0, ease: 2.5, dueDate: getTodayStr() };
-      let { reps, intervalDays, ease } = prev;
-      if (quality < 3) {
-        reps = 0;
-        intervalDays = 1;
+      if (!store.srs || typeof store.srs !== 'object') store.srs = {};
+      const today = getTodayStr();
+      const ret = Number(store.settings?.fsrsRetention) || 0.90;
+      if (window.FSRS6 && typeof window.FSRS6.reviewCard === 'function') {
+        const rating = window.FSRS6.mapQualityToRating(quality);
+        store.srs[itemId] = window.FSRS6.reviewCard(store.srs[itemId], rating, { desiredRetention: ret, todayStr: today });
       } else {
-        if (reps === 0) intervalDays = 1;
-        else if (reps === 1) intervalDays = 3;
-        else intervalDays = Math.round(intervalDays * ease);
-        reps += 1;
+        const prev = store.srs[itemId] || { reps: 0, intervalDays: 0, ease: 2.5, dueDate: today };
+        let { reps, intervalDays, ease } = prev;
+        if (quality < 3) { reps = 0; intervalDays = 1; }
+        else { intervalDays = reps === 0 ? 1 : (reps === 1 ? 3 : Math.round(intervalDays * ease)); reps += 1; }
+        store.srs[itemId] = { reps, intervalDays, ease: Number(ease.toFixed(2)), dueDate: getDateOffsetStr(intervalDays), lastReviewed: today };
       }
-      ease = Math.max(1.3, ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));
-      const nextDate = new Date();
-      nextDate.setDate(nextDate.getDate() + intervalDays);
-      const dueDate = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}-${String(nextDate.getDate()).padStart(2, '0')}`;
-      store.srs[itemId] = { reps, intervalDays, ease: Number(ease.toFixed(2)), dueDate, lastReviewed: getTodayStr() };
       saveStore();
+      if (typeof refreshSrsSidebarWidget === 'function') refreshSrsSidebarWidget();
     }
 
     function toggleMasteredItem(itemId) {
@@ -12169,10 +12302,13 @@
         saveStore();
         showToast('Đã bỏ đánh dấu thuộc.', 'info');
       } else {
-        const nextDue = typeof getDateOffsetStr === 'function' ? getDateOffsetStr(7) : getTodayStr();
-        store.srs[itemId] = { reps: 3, intervalDays: 7, ease: 2.6, dueDate: nextDue, lastReviewed: getTodayStr() };
+        const ret = Number(store.settings?.fsrsRetention) || 0.90;
+        store.srs[itemId] = (window.FSRS6 && typeof window.FSRS6.createMasteredRecord === 'function')
+          ? window.FSRS6.createMasteredRecord(ret, getTodayStr())
+          : { fsrsVersion: 6, s: 8.3, d: 4.2, reps: 3, intervalDays: 8, ease: 2.5, dueDate: getDateOffsetStr(8), lastReviewed: getTodayStr() };
         saveStore();
-        showToast('Đã đánh dấu Đã thuộc (hẹn ôn lại sau 7 ngày trong SRS SM-2)!', 'success');
+        const ivl = store.srs[itemId].intervalDays || 7;
+        showToast(`Đã đánh dấu Đã thuộc (FSRS-6 hẹn ôn lại sau ${ivl} ngày)!`, 'success');
       }
       if (typeof syncProgressToAdmin === 'function') {
         syncProgressToAdmin('srs_toggle', { itemId, mastered: !isMastered });
@@ -12465,7 +12601,7 @@
       const q = s.questions[qIdx];
       if (uiState.globalQuizMode === 'practice' && q?.id) {
         const isOk = optIdx === q.answerIndex;
-        updateSrsItem(q.id, isOk ? 4 : 1);
+        recordSrsQuizOutcome(q.id, isOk);
         recordQuizMetric(1, isOk ? 1 : 0, s.title);
         if (!isOk && typeof recordMistake === 'function') {
           recordMistake(q, s.title, 'other');
@@ -12806,7 +12942,7 @@
                   Chào mừng trở lại, <span class="v35-serif-accent">${escapeHtml(memberDisplay)}</span>
                 </h1>
                 <p class="text-xs sm:text-sm text-[#525E48] leading-relaxed">
-                  Lộ trình 31 bài nền tảng N2, chuyên đề bổ trợ &amp; kho đề thực chiến SRS SM-2.
+                  Lộ trình 31 bài nền tảng N2, chuyên đề bổ trợ &amp; kho đề thực chiến FSRS-6.
                 </p>
               </div>
               <div class="flex flex-wrap sm:flex-col items-stretch gap-2 shrink-0">
@@ -16015,7 +16151,7 @@
       const label = dayKey === 'Tổng Ôn' ? '420 Câu Bẫy • Tổng Ôn' : `420 Câu Bẫy • Ngày ${dayKey}`;
       recordQuizMetric(qs.length, correct, label);
       renderCurrentRoute(true);
-      showToast(`Hoàn thành ${label}: ${correct}/${qs.length} câu đúng! Đã cập nhật SRS SM-2.`, 'success');
+      showToast(`Hoàn thành ${label}: ${correct}/${qs.length} câu đúng! Đã cập nhật FSRS-6.`, 'success');
     }
 
     function resetSec4TrapDay(dayKey) {
@@ -16267,7 +16403,7 @@
       uiState.eb14History[modId].push({ correct, total: mod.questions.length });
       recordQuizMetric(mod.questions.length, correct, `${mod.dayBadge}: ${mod.title}`);
       renderCurrentRoute(true);
-      showToast(`Đã nộp bài ${mod.dayBadge}: ${correct}/${mod.questions.length} câu đúng! Đã cập nhật SRS SM-2.`, 'success');
+      showToast(`Đã nộp bài ${mod.dayBadge}: ${correct}/${mod.questions.length} câu đúng! Đã cập nhật FSRS-6.`, 'success');
     }
 
     function resetEb14Module(modId) {
@@ -16328,7 +16464,7 @@
       uiState.sec4BonusHistory[modId].push({ correct, total: mod.questions.length });
       recordQuizMetric(mod.questions.length, correct, `Bonus • ${mod.badge}: ${mod.title}`);
       renderCurrentRoute(true);
-      showToast(`Đã nộp bài ${mod.badge}: ${correct}/${mod.questions.length} câu đúng! Đã cập nhật SRS SM-2.`, 'success');
+      showToast(`Đã nộp bài ${mod.badge}: ${correct}/${mod.questions.length} câu đúng! Đã cập nhật FSRS-6.`, 'success');
     }
 
     function resetBonusModule(modId) {
@@ -17734,6 +17870,8 @@
       const examEl = document.getElementById('set-exam-date');
       if (goalEl) goalEl.value = String(store.settings.dailyGoal || 30);
       if (examEl) examEl.value = store.settings.examDate || '2027-07-04';
+      const fsrsEl = document.getElementById('set-fsrs-retention'); if (fsrsEl) fsrsEl.value = Number(store.settings.fsrsRetention || 0.90).toFixed(2);
+      const xmasChk = document.getElementById('set-xmas-mode'); if (xmasChk) xmasChk.checked = document.body.classList.contains('xmas-mode');
       highlightTempSettingsButtons();
       openModal('modal-settings');
     }
@@ -17775,6 +17913,7 @@
       if (goalVal >= 5 && goalVal <= 500) store.settings.dailyGoal = goalVal;
       const examVal = (document.getElementById('set-exam-date')?.value || '').trim();
       if (/^\d{4}-\d{2}-\d{2}$/.test(examVal)) store.settings.examDate = examVal;
+      const fsrsVal = parseFloat(document.getElementById('set-fsrs-retention')?.value); if (!isNaN(fsrsVal) && fsrsVal >= 0.75 && fsrsVal <= 0.97) store.settings.fsrsRetention = fsrsVal;
 
       const topVoice = document.getElementById('topbar-voice-select');
       const topRate = document.getElementById('topbar-rate-select');
@@ -17929,7 +18068,7 @@
        10. v5.12 MOTION & POLISH LAYER
        Chuyển trang mượt, modal động (Bottom Sheet trên điện thoại), lật thẻ 3D,
        ripple khi chạm, thanh tiến độ cuộn, nút lên đầu trang, phím Esc.
-       Chỉ BỌC THÊM hành vi giao diện — không chạm dữ liệu / store / SRS SM-2.
+       Chỉ BỌC THÊM hành vi giao diện — không chạm dữ liệu / store / FSRS-6.
        ========================================================================= */
     (function initMotionPolishLayer() {
       const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -18172,6 +18311,8 @@
        ========================================================================= */
     function ensureStudyExtras() {
       if (!store.settings || typeof store.settings !== 'object') store.settings = {};
+      if (!store.settings.fsrsRetention) store.settings.fsrsRetention = 0.90;
+      if (!window._fsrs6Migrated && window.FSRS6 && store.srs) { window._fsrs6Migrated = true; if (window.FSRS6.migrateStoreSrs(store.srs) > 0) saveStore(); }
       if (!store.settings.theme) store.settings.theme = 'light';
       if (!store.settings.dailyGoal || Number(store.settings.dailyGoal) < 5) store.settings.dailyGoal = 30;
       if (!store.settings.examDate || !/^\d{4}-\d{2}-\d{2}$/.test(store.settings.examDate)) {
@@ -18307,10 +18448,34 @@
       showToast('Đã làm sạch Sổ tay Câu Hay Sai.', 'info');
     }
 
-    function openMistakeNotebookView() {
-      uiState.sec4Tab = 'mistakes';
-      uiState.mistakeFilter = 'ALL';
+    function getMistakeSpeakText(m) {
+      if (!m) return '';
+      const jpOnly = (s) => String(s || '').replace(/[【】「」『』]/g, '').replace(/[\(（][^)）]*[\)）]/g, '').trim();
+      const hasJp = (s) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(String(s || ''));
+      if (m.fullSentence && hasJp(m.fullSentence)) return jpOnly(m.fullSentence);
+      if (m.contextSentence && hasJp(m.contextSentence)) return jpOnly(m.contextSentence);
+      if (m.underlineWord && hasJp(m.underlineWord)) return jpOnly(m.underlineWord);
+      const prompt = String(m.prompt || '');
+      const quoted = prompt.match(/「([^」]+)」/);
+      if (quoted && hasJp(quoted[1])) return jpOnly(quoted[1]);
+      if (m.qType === 'word' && Array.isArray(m.options) && hasJp(m.options[m.answerIndex])) return jpOnly(m.options[m.answerIndex]);
+      const jpChunks = prompt.match(/[\u3040-\u30ff\u4e00-\u9faf\uff10-\uff5a0-9ー〜・、。！？\s＿★（）()]+/g) || [];
+      return jpOnly(jpChunks.filter(hasJp).join(' ')) || jpOnly(prompt);
+    }
+
+    function openSec4Direct(tabKey) {
+      const map = { tu: 'tujlpt', books: 'drill', trap: 'trap14' };
+      const key = map[tabKey || uiState.sec4Tab] || tabKey || uiState.sec4Tab || 'trap14';
+      uiState.sec4Tab = key;
+      uiState.sec4SubTab = key;
+      uiState._keepSec4SubTab = true;
+      if (uiState.route === 'sec4') { uiState._keepSec4SubTab = false; renderCurrentRoute(true); return; }
       navigateTo('sec4');
+    }
+
+    function openMistakeNotebookView() {
+      uiState.mistakeFilter = 'ALL';
+      openSec4Direct('mistakes');
     }
 
     function filterMistakesByState(allList, catFilter = 'ALL', skillFilter = 'ALL') {
@@ -18360,16 +18525,14 @@
 
     function checkMistakeInlineAnswer(btn, key, chosenIdx) {
       ensureStudyExtras();
-      const card = btn.closest('.mistake-card');
+      const card = btn ? btn.closest('.mistake-card') : document.querySelector(`.mistake-card[data-mistake-key="${CSS.escape(key)}"]`);
+      if (!uiState.mistakeInlineChosen) uiState.mistakeInlineChosen = {};
+      uiState.mistakeInlineChosen[key] = chosenIdx;
       const m = store.mistakes[key];
       if (!card || !m || card.dataset.locked === '1') return;
       card.dataset.locked = '1';
       const isOk = chosenIdx === m.answerIndex;
-      btn.classList.remove('bg-white');
-      btn.classList.add(
-        isOk ? 'bg-emerald-100' : 'bg-rose-100',
-        isOk ? 'border-emerald-600' : 'border-rose-500'
-      );
+      if (btn) { btn.classList.remove('bg-white'); btn.classList.add(isOk ? 'bg-emerald-100' : 'bg-rose-100', isOk ? 'border-emerald-600' : 'border-rose-500'); }
       if (m.id) updateSrsItem(m.id, isOk ? 4 : 1);
       recordQuizMetric(1, isOk ? 1 : 0, `Sổ tay câu sai • ${m.source}`);
       if (isOk) {
@@ -18497,7 +18660,7 @@
                 const isDue = !m.nextReviewDate || String(m.nextReviewDate) <= today;
                 const hideU = isKanjiReadingQuestion(m);
                 return `
-                <article class="kanji-card mistake-card p-4 sm:p-5 space-y-3">
+                <article class="kanji-card mistake-card p-4 sm:p-5 space-y-3" data-mistake-key="${escapeHtml(m.key)}">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <span class="px-2.5 py-0.5 rounded-full pill-tag-sage text-[11px] font-extrabold">#${idx + 1} • ${escapeHtml(m.source)}</span>
@@ -18506,7 +18669,7 @@
                       ${isDue ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 text-[10px] font-extrabold">⏰ Đến hạn ôn</span>` : `<span class="text-[11px] text-[#525E48] font-semibold">Ôn tiếp: ${escapeHtml(m.nextReviewDate)}</span>`}
                     </div>
                     <div class="flex items-center gap-1.5">
-                      <button type="button" onclick="speakJapanese(${jsSingleQuote(String(m.prompt || '').replace(/[【】]/g, ''))})" class="tts-btn px-2.5 py-1 rounded-full bg-[#EEF1DC] border border-[#445E27]/20 text-xs font-bold">🔊</button>
+                      <button type="button" onclick="speakJapanese(${jsSingleQuote(getMistakeSpeakText(m))})" class="tts-btn px-2.5 py-1 rounded-full bg-[#EEF1DC] border border-[#445E27]/20 text-xs font-bold">🔊</button>
                       <button type="button" onclick="removeMistake(${jsSingleQuote(m.key)})" class="pill-btn px-2.5 py-1 text-[11px] font-extrabold bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300" title="Đánh dấu đã thuộc và gỡ khỏi sổ tay">✓ Đã thuộc (Gỡ)</button>
                     </div>
                   </div>
@@ -18518,7 +18681,7 @@
                     </details>
                   ` : ''}
 
-                  <div class="p-3 rounded-xl bg-indigo-50/85 border border-indigo-200/80 text-xs sm:text-sm font-extrabold jp-font text-[#1F261A] leading-relaxed">
+                  ${(typeof isStarOrderingQuestion === 'function' && isStarOrderingQuestion(m)) ? renderStarOrderingWidget({ qKey: 'mistake_' + m.key, q: m, qLabel: '', chosen: uiState.mistakeInlineChosen?.[m.key], isRevealed: uiState.mistakeInlineChosen?.[m.key] !== undefined, isInstant: true, target: { runner: 'mistake', key: m.key, isInstant: true }, rightActionsHtml: '' }) : `<div class="p-3 rounded-xl bg-indigo-50/85 border border-indigo-200/80 text-xs sm:text-sm font-extrabold jp-font text-[#1F261A] leading-relaxed">
                     ${formatQuestionPromptHtml(String(m.prompt || '').replace(/[【】]/g, ''), m.underlineWord || '', hideU)}
                   </div>
 
@@ -18532,7 +18695,7 @@
                         </button>
                       `;
                     }).join('')}
-                  </div>
+                  </div>`}
 
                   <div class="mistake-feedback hidden"></div>
                 </article>
@@ -18574,7 +18737,9 @@
       ensureStudyExtras();
       const today = getTodayStr();
       const days = store.studyLog.days || {};
-      const todayAnswered = days[today]?.answered || (store.quizStats?.todayDate === today ? (store.quizStats?.todayAnswered || 0) : 0);
+      const logToday = Number(days[today]?.answered) || 0;
+      const statToday = store.quizStats?.todayDate === today ? (Number(store.quizStats?.todayAnswered) || 0) : 0;
+      const todayAnswered = Math.max(logToday, statToday);
       const goal = Number(store.settings.dailyGoal) || 30;
       const pct = Math.min(100, Math.round((todayAnswered / Math.max(1, goal)) * 100));
 
@@ -19083,7 +19248,7 @@
         if (typeof refreshMemoBadge === 'function') refreshMemoBadge();
       }
       if (profile.studyLog && typeof profile.studyLog === 'object') {
-        store.studyLog.days = { ...(store.studyLog.days || {}), ...(profile.studyLog.days || {}) };
+        const mergedDays = { ...(store.studyLog.days || {}) }; Object.entries(profile.studyLog.days || {}).forEach(([dk, cr]) => { const lr = mergedDays[dk] || { answered: 0, correct: 0 }; mergedDays[dk] = { answered: Math.max(Number(lr.answered)||0, Number(cr?.answered)||0), correct: Math.max(Number(lr.correct)||0, Number(cr?.correct)||0) }; }); store.studyLog.days = mergedDays;
         store.studyLog.bestStreak = Math.max(store.studyLog.bestStreak || 0, profile.studyLog.bestStreak || 0);
       }
       if (profile.quizStats && typeof profile.quizStats === 'object') {
@@ -19678,7 +19843,7 @@
         <div class="bento-card p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-xs sm:text-sm font-extrabold text-[#354B1D] uppercase">🏆 BẢNG XẾP HẠNG &amp; TIẾN ĐỘ THÀNH VIÊN</h3>
-            <span class="text-[11px] font-semibold text-[#525E48]">Sắp xếp theo số mục đã thuộc SRS SM-2</span>
+            <span class="text-[11px] font-semibold text-[#525E48]">Sắp xếp theo số mục đã thuộc FSRS-6</span>
           </div>
 
           ${members.length === 0 ? `
@@ -25811,10 +25976,10 @@
       }
 
       // Pattern B: 4 underscore/star blanks e.g. ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ or ＿ ＿ ★ ＿
-      const underRe = /((?:(?:＿+★＿+|＿+|★)[ \u3000]*){4})/;
+      const underRe = /((?:(?:[＿_]+★[＿_]+|[＿_]+|★)[ \u3000]*){4})/;
       const mB = text.match(underRe);
       if (mB && mB[1].includes('★')) {
-        const tokens = mB[1].match(/(?:＿+★＿+|＿+|★)/g) || [];
+        const tokens = mB[1].match(/(?:[＿_]+★[＿_]+|[＿_]+|★)/g) || [];
         if (tokens.length === 4) {
           const starIdx = Math.max(0, tokens.findIndex((t) => t.includes('★')));
           const pos = mB.index;
@@ -25887,6 +26052,8 @@
         if (hasVal) uiState.n3ExAnswers[target.lessonId][target.qIdx] = starOptIdx;
         else delete uiState.n3ExAnswers[target.lessonId][target.qIdx];
         renderCurrentRoute(false);
+      } else if (target.runner === 'mistake') {
+        if (isConfirmAction && hasVal) { checkMistakeInlineAnswer(null, target.key, starOptIdx); renderCurrentRoute(false); } else { renderCurrentRoute(false); }
       } else if (target.runner === 'global') {
         const s = uiState.quizSession;
         if (!s || s.submitted) return;
@@ -26711,7 +26878,7 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-black">List: ${n3ListStat.mastered}/${totalListCnt} (${n3ListStat.pct}%) • Bài tập: ${n3ExDoneCnt}/${exercises.length} (${n3ExPct}%)</span>
               </div>
               <h1 class="text-xl sm:text-2xl font-extrabold text-[#1F261A]">1.1 Tổng ôn Nhập môn lên N5</h1>
-              <p class="text-xs text-[#525E48]">Khởi động chắc gốc N3 với <b>${totalListCnt} mục trọng yếu</b> (Flashcard 3D + SRS SM-2) và <b>${exercises.length} bài tập thực chiến (${totalExQ} câu)</b>.</p>
+              <p class="text-xs text-[#525E48]">Khởi động chắc gốc N3 với <b>${totalListCnt} mục trọng yếu</b> (Flashcard 3D + FSRS-6) và <b>${exercises.length} bài tập thực chiến (${totalExQ} câu)</b>.</p>
             </div>
             <button type="button" onclick="uiState.sec1SubTab=null; uiState.n3ExSelected=null; renderCurrentRoute(true);" class="pill-btn px-3.5 py-1.5 text-xs font-extrabold bg-white hover:bg-[#EEF1DC] text-[#1F261A] border border-[#445E27]/20">← Quay lại Mục 1</button>
           </div>
@@ -27151,7 +27318,7 @@
         '🌿 HƯỚNG DẪN NHANH APP JLPT N5 • LÂM ĐẶNG (https://jlpt-n2-lamdang.netlify.app)',
         '1. Bấm Tên góc phải trên cùng → nhập Tên thật + Mã PIN (4–8 ký tự) để lưu & đồng bộ giữa điện thoại và máy tính.',
         '2. Lộ trình 4 mục: Mục 1 (31 bài nền Kanji/Từ vựng/Ngữ pháp) → Mục 2 (15 chiến lược & Bổ trợ) → Mục 3 (16 sách PDF) → Mục 4 (Khóa 14N, 420 Câu Bẫy, Bài tập ngày & 717 câu Power Drill/Gokaku).',
-        '3. Tiện ích hay: Flashcard 3D (Nghe mù/Tự động phát), Điền sao ★ xếp 4 ô trực tiếp, Bút Highlight 3 màu, Sổ tay câu sai & SRS SM-2 tự nhắc ôn.'
+        '3. Tiện ích hay: Flashcard 3D (Nghe mù/Tự động phát), Điền sao ★ xếp 4 ô trực tiếp, Bút Highlight 3 màu, Sổ tay câu sai & FSRS-6 tự nhắc ôn.'
       ].join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).then(() => showToast('📋 Đã copy tóm tắt hướng dẫn để gửi nhóm lớp!', 'success')).catch(() => showToast('Không thể copy tự động.', 'info'));
@@ -27464,7 +27631,225 @@
       };
 
       const isOff = (function () { try { return localStorage.getItem(XMAS_OFF_KEY) === '1'; } catch (_) { return false; } })();
-      window.applyXmasMode(!isOff);
+      const XMAS_ON_KEY = 'lamdang_xmas_2026_on';
+      const _nd = new Date();
+      const _isXmas = (_nd.getMonth() === 11 && _nd.getDate() >= 15 && _nd.getDate() <= 26);
+      if (!_isXmas) {
+        try { localStorage.removeItem(XMAS_ON_KEY); localStorage.setItem(XMAS_OFF_KEY, '1'); } catch (_) {}
+        window.applyXmasMode(false);
+      } else {
+        window.applyXmasMode(!isOff);
+      }
+      // ==================== CHẾ ĐỘ TẾT 2027 (HOA ĐÀO, HOA MAI & PHÁO HOA TỰ ĐỘNG NỔ 60FPS) ====================
+      (function initTetTheme2027() {
+        const TET_PREF_KEY = 'lamdang_tet_2027_pref'; // '1' = on, '0' = off
+        let tetCanvas = null, tetCtx = null, tetRaf = null;
+        let petals = [], sparks = [], rockets = [];
+        let tetW = 0, tetH = 0, lastAutoFwAt = 0;
+        const FW_COLORS = ['#FACC15', '#FB7185', '#F97316', '#38BDF8', '#C084FC', '#4ADE80', '#FDE047'];
+
+        function isTetSeasonNow() {
+          const d = new Date();
+          const m = d.getMonth() + 1, day = d.getDate();
+          if ((m === 12 && day >= 30) || (m === 1 && day <= 3)) return true;
+          if (m === 2 && day >= 4 && day <= 17) return true;
+          return false;
+        }
+
+        function spawnFireworkBurst(x, y, count = 24) {
+          const baseColor = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+          const altColor = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+          for (let k = 0; k < count; k++) {
+            const ang = (Math.PI * 2 * k) / count + (Math.random() - 0.5) * 0.25;
+            const spd = 1.4 + Math.random() * 3.4;
+            sparks.push({
+              x, y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 0.4,
+              life: 1,
+              decay: 0.015 + Math.random() * 0.012,
+              r: 1.8 + Math.random() * 2.2,
+              color: k % 3 === 0 ? altColor : baseColor
+            });
+          }
+        }
+
+        function launchAutoRocket() {
+          const w = tetW || window.innerWidth;
+          const h = tetH || window.innerHeight;
+          const startX = w * (0.12 + Math.random() * 0.76);
+          const targetY = h * (0.12 + Math.random() * 0.34);
+          rockets.push({
+            x: startX,
+            y: h + 10,
+            vx: (Math.random() - 0.5) * 1.1,
+            vy: -(7.2 + Math.random() * 2.8),
+            targetY,
+            color: FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)],
+            trail: []
+          });
+        }
+
+        function ensureTetCanvas() {
+          if (tetCanvas) return tetCanvas;
+          tetCanvas = document.createElement('canvas');
+          tetCanvas.id = 'tet-petals-canvas';
+          tetCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:25;display:none;';
+          document.body.appendChild(tetCanvas);
+          tetCtx = tetCanvas.getContext('2d');
+          const onResize = () => {
+            tetW = window.innerWidth; tetH = window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            tetCanvas.width = tetW * dpr; tetCanvas.height = tetH * dpr;
+            if (tetCtx) tetCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          onResize();
+          window.addEventListener('resize', onResize, { passive: true });
+          window.addEventListener('pointerdown', (e) => {
+            if (!document.body.classList.contains('tet-mode')) return;
+            spawnFireworkBurst(e.clientX, e.clientY, 18);
+          }, { passive: true });
+          return tetCanvas;
+        }
+
+        function spawnPetal(randomY) {
+          const isMai = Math.random() < 0.46;
+          return {
+            x: Math.random() * (tetW || window.innerWidth),
+            y: randomY ? Math.random() * (tetH || window.innerHeight) : -20 - Math.random() * 60,
+            r: 5 + Math.random() * 5.5,
+            vy: 0.65 + Math.random() * 1.1,
+            vx: -0.35 + Math.random() * 0.7,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.04,
+            sway: Math.random() * Math.PI * 2,
+            isMai,
+            alpha: 0.65 + Math.random() * 0.3
+          };
+        }
+
+        function drawBlossom(ctx, p) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.isMai ? '#FACC15' : '#FB7185';
+          for (let i = 0; i < 5; i++) {
+            ctx.rotate((Math.PI * 2) / 5);
+            ctx.beginPath();
+            ctx.ellipse(0, p.r * 0.62, p.r * 0.38, p.r * 0.62, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r * 0.24, 0, Math.PI * 2);
+          ctx.fillStyle = p.isMai ? '#B45309' : '#FDE047';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function startTetLoop() {
+          ensureTetCanvas();
+          tetCanvas.style.display = 'block';
+          const count = window.innerWidth < 640 ? 20 : 34;
+          if (!petals.length) {
+            for (let i = 0; i < count; i++) petals.push(spawnPetal(true));
+          }
+          lastAutoFwAt = performance.now() - 1800; // Nổ phát pháo hoa đầu tiên sau ~1 giây bật Tết
+          if (tetRaf) return;
+          const tick = (now) => {
+            if (!document.body.classList.contains('tet-mode')) {
+              tetCanvas.style.display = 'none';
+              tetRaf = null;
+              return;
+            }
+            tetCtx.clearRect(0, 0, tetW, tetH);
+
+            // Tự động phóng pháo hoa định kỳ mỗi 2.6 - 4.2 giây
+            if (now - lastAutoFwAt > 2800 + Math.random() * 1400 && rockets.length < 3 && sparks.length < 120) {
+              launchAutoRocket();
+              lastAutoFwAt = now;
+            }
+
+            // Vẽ & cập nhật tên lửa pháo hoa bay lên
+            for (let i = rockets.length - 1; i >= 0; i--) {
+              const r = rockets[i];
+              r.trail.push({ x: r.x, y: r.y });
+              if (r.trail.length > 7) r.trail.shift();
+              r.x += r.vx; r.y += r.vy; r.vy *= 0.985;
+              for (let t = 0; t < r.trail.length; t++) {
+                const pt = r.trail[t];
+                tetCtx.save();
+                tetCtx.globalAlpha = ((t + 1) / r.trail.length) * 0.7;
+                tetCtx.fillStyle = r.color;
+                tetCtx.beginPath();
+                tetCtx.arc(pt.x, pt.y, 1.5 + (t / r.trail.length) * 1.4, 0, Math.PI * 2);
+                tetCtx.fill();
+                tetCtx.restore();
+              }
+              if (r.y <= r.targetY || r.vy > -1.5) {
+                spawnFireworkBurst(r.x, r.y, window.innerWidth < 640 ? 20 : 28);
+                rockets.splice(i, 1);
+              }
+            }
+
+            // Vẽ & cập nhật hoa đào, hoa mai
+            for (let i = 0; i < petals.length; i++) {
+              const p = petals[i];
+              p.sway += 0.025;
+              p.x += p.vx + Math.sin(p.sway) * 0.45;
+              p.y += p.vy;
+              p.rot += p.vrot;
+              if (p.y > tetH + 24 || p.x < -30 || p.x > tetW + 30) {
+                petals[i] = spawnPetal(false);
+              }
+              drawBlossom(tetCtx, petals[i]);
+            }
+
+            // Vẽ & cập nhật tia pháo hoa bung nở
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const s = sparks[i];
+              s.x += s.vx; s.y += s.vy;
+              s.vx *= 0.982; s.vy = s.vy * 0.982 + 0.055;
+              s.life -= (s.decay || 0.022);
+              if (s.life <= 0) { sparks.splice(i, 1); continue; }
+              tetCtx.save();
+              tetCtx.globalAlpha = Math.max(0, s.life);
+              tetCtx.fillStyle = s.color || '#FACC15';
+              tetCtx.beginPath();
+              tetCtx.arc(s.x, s.y, Math.max(0.6, s.r * s.life), 0, Math.PI * 2);
+              tetCtx.fill();
+              tetCtx.restore();
+            }
+            tetRaf = requestAnimationFrame(tick);
+          };
+          tetRaf = requestAnimationFrame(tick);
+        }
+
+        window.applyTetMode = function (enabled) {
+          if (enabled && typeof window.applyXmasMode === 'function') {
+            window.applyXmasMode(false);
+            try { localStorage.removeItem(XMAS_ON_KEY); } catch (_) {}
+          }
+          document.body.classList.toggle('tet-mode', !!enabled);
+          const btn = document.getElementById('topbar-tet-btn');
+          if (btn) btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+          if (enabled) startTetLoop();
+          else if (tetCanvas) tetCanvas.style.display = 'none';
+        };
+
+        window.toggleTetMode = function () {
+          const next = !document.body.classList.contains('tet-mode');
+          try { localStorage.setItem(TET_PREF_KEY, next ? '1' : '0'); } catch (_) {}
+          window.applyTetMode(next);
+          if (typeof showToast === 'function') {
+            showToast(next ? '🌸 Đã bật Chế độ Tết (Hoa đào & Hoa mai rơi)!' : 'Đã tắt Chế độ Tết.', 'info');
+          }
+        };
+
+        const savedPref = (function () { try { return localStorage.getItem(TET_PREF_KEY); } catch (_) { return null; } })();
+        const shouldEnableTet = savedPref === '1' || (savedPref === null && isTetSeasonNow());
+        window.applyTetMode(shouldEnableTet);
+      })();
     })();
   </script>
   <!-- QUICK MEMO SLIDE-OVER DRAWER (Per-User Tên + Mã PIN Cloud Sync) -->
@@ -27955,7 +28340,7 @@
        - Ẩn toàn bộ Hiragana / Hán Việt / Nghĩa, chỉ hiện Từ/Kanji + ô nhập
        - 2 chế độ: Kiểm tra tức thì từng dòng (khóa 1 lần) HOẶC Làm hết rồi nộp
        - Hỗ trợ gõ Hiragana, Katakana hoặc Romaji (tự đổi sang Hiragana)
-       - Ghi SRS SM-2, Sổ câu hay sai, Thống kê & Làm lại các câu sai
+       - Ghi FSRS-6, Sổ câu hay sai, Thống kê & Làm lại các câu sai
        ===================================================================== */
     (function initUniversalTypingListEngine() {
       const tStore = {
@@ -28277,5 +28662,6 @@
   }
 })();
 </script>
+  <script src="./data/auth_guard.js?v=4"></script>
 </body>
 </html>
