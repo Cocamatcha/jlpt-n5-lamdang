@@ -252,6 +252,7 @@
       quizStats: store.quizStats || {},
       skillStats: store.skillStats || {},
       dailyProgress: store.dailyProgress || {},
+      writingProgress: store.writingProgress || (() => { try { return JSON.parse(localStorage.getItem('lamdang_writing_progress_v1') || 'null'); } catch (_) { return null; } })(),
       shinobiStats: store.shinobiStats || null,
       quickMemo: (() => { try { return JSON.parse(localStorage.getItem('lamdang_quick_memo_v1') || '[]'); } catch (_) { return []; } })()
     };
@@ -316,6 +317,17 @@
     }
     if (cloud.skillStats) store.skillStats = { ...(store.skillStats || {}), ...cloud.skillStats };
     if (cloud.dailyProgress) store.dailyProgress = { ...(store.dailyProgress || {}), ...cloud.dailyProgress };
+    if (cloud.writingProgress && typeof cloud.writingProgress === 'object') {
+      const lwp = store.writingProgress || (() => { try { return JSON.parse(localStorage.getItem('lamdang_writing_progress_v1') || '{}'); } catch (_) { return {}; } })();
+      const mergedWp = {
+        ...lwp,
+        ...cloud.writingProgress,
+        completed: { ...(lwp.completed || {}), ...(cloud.writingProgress.completed || {}) },
+        cursors: { ...(lwp.cursors || {}), ...(cloud.writingProgress.cursors || {}) }
+      };
+      store.writingProgress = mergedWp;
+      try { localStorage.setItem('lamdang_writing_progress_v1', JSON.stringify(mergedWp)); } catch (_) {}
+    }
     if (cloud.shinobiStats && (!store.shinobiStats || (cloud.shinobiStats.points || 0) >= (store.shinobiStats.points || 0))) {
       store.shinobiStats = cloud.shinobiStats;
     }
@@ -730,6 +742,7 @@
     renderDynamicWatermark();
     startTrialCountdown();
     renderTopbarAuthButton();
+    if (typeof window.refreshAdminOnlyUiVisibility === 'function') window.refreshAdminOnlyUiVisibility();
   }
 
   function renderIntoMemberModal() {
@@ -830,6 +843,7 @@
       } catch (_) {}
       if (state.sb) await state.sb.auth.signOut();
       if (typeof updateMemberAndAdminUI === 'function') updateMemberAndAdminUI();
+      if (typeof window.refreshAdminOnlyUiVisibility === 'function') window.refreshAdminOnlyUiVisibility();
       document.getElementById('ld-auth-modal')?.remove();
     },
     async syncNow() {
